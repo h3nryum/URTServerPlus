@@ -1,0 +1,46 @@
+URTServerPlus — DEVELOPMENT AND RELEASE NOTES
+=============================================
+Runtime: zz_urtplus_core_gp15b_stage2d_opcodefix.pk3
+QVM SHA-256: 32946fd0c2e75ef2b267165d36ced636160b91369ea9d850fa0f5cc49b4854e1
+Instruction count: 327519. Runtime archive contains vm/qagame.qvm only.
+
+IMPLEMENTATION
+GP14A: nuke projectile eligibility, linear trajectory preservation, negative
+owner statistics guard. GP14C: absolute weapon impulses and additive velocity.
+GP14D: settled projectile overrides, lift and bounce multiplier.
+GP14E: floor-contact XY damping and settling threshold; named weapon keys.
+GP15B Stage 1: HE/HK69 constructor radius/fuse/velocity and collision controls;
+constructor damage scaling removed to avoid double application.
+Stage 2A: CVAR getters, percentage normalization and relationship classifier.
+Stage 2B: knockback dispatcher hook at instruction 211772.
+Stage 2D: health dispatcher hook at 211987, zero-damage player routing and
+original gametype condition extension at 212479. Stage 2C used unsupported
+IGNORE padding; Stage 2D replaces it with PUSH/POP. Do not distribute 2C as runtime.
+
+SOURCE LAYOUT
+URTServerPlus_Internal/source contains Python bytecode patch scripts, research
+CSV indexes, intermediate binaries and historical configs. These are not original
+C source. Historical experiments are not a list of supported release features.
+Keep this directory outside q3ut4. No Python is needed to run the mod.
+
+REBUILD FROM INCLUDED GP14E NAMED INTERMEDIATE
+Run in the source directory using Python 3, in this order:
+  python build_grenadepath15b_stage1.py
+  python verify_gp15b_trampolines.py
+  python build_gp15b_combat.py
+  python build_gp15b_stage2b.py
+  python build_gp15b_stage2d.py
+See REBUILD_RESULTS.txt for the packaged rebuild record. Earlier scripts may
+require historical inputs not included. Compare the resulting QVM SHA-256 with
+the runtime above; ZIP metadata can differ even if the QVM is identical.
+Static decoding and archive checks do not replace engine runtime tests.
+
+KNOWN LIMITATIONS
+Zero damage may still generate hit feedback and console entries. Stock team
+protection and knockback suppression remain. KBO is experimental and is not a
+universal harmless combat mode. Nuke combat damage is excluded from custom
+HE/HK69 scaling; shared weapon-ID physics hooks are not a blanket nuke exclusion.
+No custom gravity, supported C4, Bomberman mode, new loadouts or neural bots.
+Historical C4/flash code may remain; keep g_c4Shootable 0.
+Public distribution of modified proprietary bytecode requires checking applicable
+permissions. No official affiliation or endorsement is asserted.

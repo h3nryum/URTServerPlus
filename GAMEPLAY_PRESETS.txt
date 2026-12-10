@@ -1,0 +1,83 @@
+URTServerPlus — GAMEPLAY RECIPES
+==============================
+Run exec urtplus.cfg first. Each recipe below starts from that saved baseline;
+execute the reset again before trying another recipe. Commands are server-side.
+These are illustrative combinations, not independently certified test presets.
+
+1. SHOOT TO DETONATE
+set g_grenadeShootable "1"
+set g_grenadeShootRadius "12"
+A detected shot detonates an eligible projectile rather than redirecting it.
+
+2. FLUBBER / GRENADE JUGGLING
+set g_grenadeShootable "2"
+set g_grenadeBouncePercent "400"
+set g_grenadeFrictionPercent "10"
+set g_grenadeStopSpeed "5"
+set g_grenadeGroundLift "200"
+set g_grenadeShootMaxSpeed "10000"
+Strong bounces and easy reactivation of settled grenades. 400 is effective cap.
+
+3. HARMLESS SUPER KICKS (ALL RELATIONSHIPS)
+set g_kickModifiers "1"
+set g_kickDamagePercent "0"
+set g_kickTeamDamagePercent "-1"
+set g_kickEnemyDamagePercent "-1"
+set g_kickKnockbackPercent "800"
+set g_knockbackClamp "1600"
+No direct kick health damage; strong impulse where stock permits it.
+Hit feedback may still appear. Fall damage can still occur.
+
+4. FRIENDLY GRENADE JUMPING / NORMAL ENEMY DAMAGE
+set g_explosionModifiers "1"
+set g_heDamagePercent "100"
+set g_hk69DamagePercent "100"
+set g_explosionTeamDamagePercent "0"
+set g_explosionEnemyDamagePercent "-1"
+set g_heKnockbackPercent "800"
+set g_knockbackClamp "1600"
+Thrower and teammates receive no direct explosive damage. Enemies retain base
+damage. Friendly-fire protection may suppress teammate impulse; test your mode.
+
+5. IMPACT GRENADE JUMPING
+Apply recipe 4, then:
+set g_heImpactDetonate "1"
+For HK69 impact behavior independently:
+set g_hk69ImpactDetonate "1"
+
+6. FAST, SHORT-FUSE HE
+set g_heThrowSpeedPercent "200"
+set g_heFusePercent "50"
+set g_heRadiusPercent "100"
+New grenades launch at twice stock speed and have half the scheduled fuse.
+
+7. HIGH DAMAGE, NO CUSTOM EXPLOSIVE IMPULSE
+set g_explosionModifiers "1"
+set g_explosionTeamDamagePercent "-1"
+set g_explosionEnemyDamagePercent "-1"
+set g_heDamagePercent "200"
+set g_heKnockbackPercent "0"
+HE damage is doubled, with its calculated knockback suppressed. HK69 unchanged.
+
+8. STOCK-LIKE SETTINGS (NOT A STOCK BINARY)
+set g_grenadeShootable "0"
+set g_c4Shootable "0"
+set g_grenadeBouncePercent "100"
+set g_grenadeFrictionPercent "100"
+set g_grenadeStopSpeed "40"
+set g_heRadiusPercent "100"
+set g_heFusePercent "100"
+set g_heThrowSpeedPercent "100"
+set g_heImpactDetonate "0"
+set g_hk69RadiusPercent "100"
+set g_hk69FusePercent "100"
+set g_hk69LaunchSpeedPercent "100"
+set g_hk69ImpactDetonate "0"
+set g_explosionModifiers "0"
+set g_kickModifiers "0"
+set sv_KBO "0"
+For truly stock behavior remove the mod PK3 and restart with the stock QVM.
+
+RESET TO SAVED CONFIG
+exec urtplus.cfg
+This reloads the file as saved on disk, not necessarily factory defaults.

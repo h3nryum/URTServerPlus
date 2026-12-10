@@ -1,0 +1,175 @@
+URTServerPlus GP15B — COMPLETE CUSTOM SETTINGS REFERENCE
+==========================================================
+Values below are shipped configuration values, not necessarily engine defaults.
+All custom values are read as integers. Explicitly execute urtplus.cfg before play.
+Projectile impulse affects the projectile; combat knockback affects the player.
+
+g_grenadeShootable = 2
+0 disables normal projectile shooting; 1 detonates an eligible projectile on a detected shot; 2 redirects it; 3 diagnostic hit logging without movement or detonation. Other nonzero modes are not supported presets. Mode 1 does not use movement impulse settings. Collision/impact detonation is separate.
+
+g_grenadeShootRadius = 12
+Shot-to-projectile detection radius in game units, not blast radius. Larger values make hits easier. Zero falls back to 12; use positive values.
+
+g_grenadeShootSpeed = 150
+Fallback velocity increment (game units/sec) when firing weapon identity is outside the named lookup range. Named weapons use their own absolute values instead.
+
+g_grenadeShootCooldown = 100
+Minimum interval in milliseconds between accepted movement hits on the same tracked projectile. 0 or negative disables this interval. Does not govern mode 1 detonation. Internal shot eligibility checks still apply.
+
+g_grenadeShootAdditive = 1
+Legacy compatibility setting: movement is always additive in this release. Changing this value does not restore replacement velocity.
+
+g_grenadeShootWeaponScale = 1
+Legacy compatibility setting: ignored as a toggle. Named weapon values are absolute impulses, not percentages.
+
+g_grenadeShootLift = 0
+Vertical velocity increment in game units/sec added on accepted movement hits. Positive lifts; zero adds none. Ground lift is additional.
+
+g_grenadeShootMaxSpeed = 10000
+Caps resulting projectile speed after a shot, in game units/sec. Positive sets cap; zero or negative skips this cap. Does not cap all ordinary flight or bounce speeds.
+
+g_c4Shootable = 0
+Keep 0. Legacy C4 shooting switch; experimental C4 code is not a supported feature. Do not enable it for normal operation.
+
+g_grenadeGroundLift = 200
+Additional vertical velocity for a settled projectile hit, in game units/sec. Ground means stationary trajectory, not merely touching the floor. 0 adds none.
+
+g_grenadeBouncePercent = 100
+Multiplier on stock bounce coefficient for HE/HK69 weapon identities in the bounce branch. 100 or 0 = stock; negative = zero coefficient; 200 = twice stock; effective maximum 400 (800 is capped at 400). Does not change gravity.
+
+g_grenadeFrictionPercent = 10
+Horizontal velocity retained on eligible floor-like contacts after stock bounce. 100 = no extra damping, 50 = half, 10 = one tenth, 200 = double. Nonpositive = 100; cap 200. Not a general surface-friction simulation.
+
+g_grenadeStopSpeed = 5
+Settling speed threshold in game units/sec in eligible bounce path. Lower keeps slow grenades moving longer; higher settles earlier. Nonpositive = stock 40; cap 1000. Not a universal minimum projectile speed.
+
+WEAPON IMPULSE TABLE
+--------------------
+Each row documents TWO CVARs: g_grenadeShootWeapon<suffix> and
+g_grenadeShootWeapon<suffix>Ground. Values are absolute velocity increments
+in game units/sec. Airborne <=0 prevents movement; ground 0 prevents movement,
+negative ground inherits airborne. A positive ground override can enable a
+weapon whose airborne value is zero. These settings apply to the firing weapon,
+not the projectile being hit. A named entry does not grant the weapon or add a
+new firing hook; some identities are unavailable in normal loadouts.
+
+Suffix                Air   Ground
+Unknown               350     1200
+Knife                1000        0
+Beretta               220      980
+Deagle                450     2000
+SPAS12                650     2100
+MP5K                  200      800
+UMP45                 250     1200
+HK69                  600        0
+LR300                 400     1600
+G36                   400     1600
+PSG1                  650     2800
+HE                      0        0
+Flash                   0        0
+Smoke                   0        0
+SR8                  1000     2000
+AK103                 550     2000
+Bomb                    0        0
+Negev                 200     1600
+Frag                    0        0
+M4                    400     1600
+Glock                 300      400
+Colt1911              350      600
+MAC11                 180      320
+FRF1                  850     1800
+Benelli               750     1400
+P90                   200      400
+Magnum                450     1000
+TOD50                 900     1200
+
+Example: set g_grenadeShootWeaponSR8Ground "3000"
+Numeric legacy weapon keys are not the named lookup interface. Unknown is ID 0;
+out-of-range identities can follow the generic fallback. Runtime identity mapping
+has not been exhaustively tested for every weapon.
+
+PROJECTILE CONSTRUCTION AND IMPACT
+----------------------------------
+g_heRadiusPercent = 100
+HE: Scales blast radius at creation, not the shot detection radius. Larger radius affects more distant targets and can change distance-based damage. 100 = stock; nonpositive = 100; maximum 10000. Changes apply to newly created projectiles.
+
+g_heFusePercent = 100
+HE: Scales remaining scheduled fuse time at creation. 50 halves the delay; 200 doubles it. Impact or shot detonation can end flight sooner. 100 = stock; nonpositive = 100; maximum 10000. Changes apply to newly created projectiles.
+
+g_heThrowSpeedPercent = 100
+HE: Scales initial velocity vector at creation. 50 halves launch speed; 200 doubles it. Does not change gravity or shot impulse. 100 = stock; nonpositive = 100; maximum 10000. Changes apply to newly created projectiles.
+
+g_heImpactDetonate = 0
+HE: exactly 1 enables detonation at the eligible missile collision hook; 0 retains stock collision behavior. Not dependent on combat master switches or grenade shooting mode. Does not promise detonation on every possible surface or special collision.
+
+g_hk69RadiusPercent = 100
+HK69: Scales blast radius at creation, not the shot detection radius. Larger radius affects more distant targets and can change distance-based damage. 100 = stock; nonpositive = 100; maximum 10000. Changes apply to newly created projectiles.
+
+g_hk69FusePercent = 100
+HK69: Scales remaining scheduled fuse time at creation. 50 halves the delay; 200 doubles it. Impact or shot detonation can end flight sooner. 100 = stock; nonpositive = 100; maximum 10000. Changes apply to newly created projectiles.
+
+g_hk69LaunchSpeedPercent = 100
+HK69: Scales initial velocity vector at creation. 50 halves launch speed; 200 doubles it. Does not change gravity or shot impulse. 100 = stock; nonpositive = 100; maximum 10000. Changes apply to newly created projectiles.
+
+g_hk69ImpactDetonate = 0
+HK69: exactly 1 enables detonation at the eligible missile collision hook; 0 retains stock collision behavior. Not dependent on combat master switches or grenade shooting mode. Does not promise detonation on every possible surface or special collision.
+
+COMBAT DAMAGE AND PLAYER KNOCKBACK
+----------------------------------
+Combat percentages: 100 = stock input, 0 = zero, negative base = 100,
+negative relationship = inherit base, maximum 10000. Fractional health damage
+is truncated to an integer. Existing protection and suppression checks still
+apply. Zero damage can still produce hit feedback/logs; indirect fall damage
+after being launched remains possible. Missing CVARs may read as zero, so
+always load the full configuration before enabling modifiers.
+
+g_explosionModifiers = 0
+0 disables HE/HK69 combat multipliers; nonzero enables them. Does not disable projectile physics, fuse, radius or impact settings.
+
+g_kickModifiers = 0
+0 disables kick combat multipliers; nonzero enables them. Does not change kick range or grant a new attack.
+
+g_heDamagePercent = 100
+HE explosion (damage type 25): base health damage percentage, subject to relationship override. Applied in damage dispatcher, not projectile constructor.
+
+g_heKnockbackPercent = 100
+HE explosion (damage type 25): scales already calculated stock player knockback, after stock suppression and original clamp. Same multiplier for self/team/enemy. Final custom clamp applies; cannot revive a stock zero impulse.
+
+g_hk69DamagePercent = 100
+HK69 explosion and direct hit (22 and 37): base health damage percentage, subject to relationship override. Applied in damage dispatcher, not projectile constructor.
+
+g_hk69KnockbackPercent = 100
+HK69 explosion and direct hit (22 and 37): scales already calculated stock player knockback, after stock suppression and original clamp. Same multiplier for self/team/enemy. Final custom clamp applies; cannot revive a stock zero impulse.
+
+g_kickDamagePercent = 100
+Kick (24): base health damage percentage, subject to relationship override. Applied in damage dispatcher, not projectile constructor.
+
+g_kickKnockbackPercent = 100
+Kick (24): scales already calculated stock player knockback, after stock suppression and original clamp. Same multiplier for self/team/enemy. Final custom clamp applies; cannot revive a stock zero impulse.
+
+g_explosionTeamDamagePercent = -1
+HE and HK69: self and teammates in team modes. Negative inherits weapon base; nonnegative replaces base percentage, not multiplies it. Stock friendly-fire rules remain authoritative.
+
+g_explosionEnemyDamagePercent = -1
+HE and HK69: other players in FFA or opposing players in team modes. Negative inherits weapon base; nonnegative replaces base percentage, not multiplies it. Stock friendly-fire rules remain authoritative.
+
+g_kickTeamDamagePercent = -1
+Kick: self and teammates in team modes. Negative inherits weapon base; nonnegative replaces base percentage, not multiplies it. Stock friendly-fire rules remain authoritative.
+
+g_kickEnemyDamagePercent = -1
+Kick: other players in FFA or opposing players in team modes. Negative inherits weapon base; nonnegative replaces base percentage, not multiplies it. Stock friendly-fire rules remain authoritative.
+
+g_knockbackClamp = 200
+Maximum modified player knockback strength (not a velocity cap). Positive integer; nonpositive falls back to 200. Applies only to enabled HE/HK69/kick modifiers, after scaling stock strength. Raise with high multipliers or they may be clipped. Stock movement-lock logic unchanged.
+
+sv_KBO = 0
+Experimental: exactly 1 widens the original gametype-10 special lethal-hit condition to other modes. All subsequent stock checks remain, including distinct client attacker/target, lethal threshold and damage-type exclusions (including nuke). NOT a global no-damage or knockback-only switch. Leave 0 for ordinary play; not needed for harmless kicks or grenade jumping.
+
+BOUNDARIES
+----------
+Nuke shooting preserves linear trajectory; nuke damage is not scaled by HE/HK69
+combat modifiers. Bounce/friction helpers filter weapon IDs 7/11 rather than
+explicitly excluding the nuke; do not assume every possible nuke collision is
+immune to physics hooks. Flash collision behavior from earlier builds remains
+in the code; no new supported flash setting. No independent gravity, player
+pushing, C4 deployment, new game modes or neural bots are advertised.

@@ -1,0 +1,54 @@
+URTServerPlus — SERVER ADMINISTRATION AND TESTING
+================================================
+The separate urtplus_server.cfg contains ordinary server settings, not new CVARs.
+sv_hostname = URTServerPlus: displayed server name.
+sv_maxclients = 16: connection capacity; set before startup/map, restart to change.
+sv_privateClients = 0: reserved slots; sv_privatePassword = empty: access password.
+g_password = empty: join password; rconPassword = empty: configure a strong secret
+before enabling remote administration. Do not publish credentials.
+sv_fps = 20: server simulation frame target; not client rendering FPS.
+sv_maxRate = 25000: server network rate limit.
+sv_allowDownload = 0: disables server downloads; stock clients need no mod PK3.
+g_gametype = 7: CTF; timelimit = 20 minutes; capturelimit = 10 captures.
+g_friendlyFire = 0: stock friendly-fire policy; custom damage does not bypass it.
+bot_enable = 1: permits bots; bot_minplayers = 0: automatic population disabled.
+dedicated = 2: internet dedicated server mode.
+exec urtplus.cfg: initializes custom settings before map ut4_casa starts.
+
+BOT TESTING
+Set sv_maxclients in launcher and config, then restart. Use bot_minplayers for
+stock automatic population or set it to 0 and add bots manually with addbot.
+The stock automatic manager can limit population to about half capacity in team
+modes; manual additions can exceed that. No bot population patch is included.
+Project testing observed active CTF bots and successful manual population.
+Status output can itself coincide with hitch warnings; do not infer a gameplay
+performance regression from that alone.
+
+TEST CHECKLIST
+1. Start server; confirm no VM compile errors and correct map.
+2. Query custom CVARs after exec urtplus.cfg; confirm exact values.
+3. Test shooting a moving and a settled HE; test HK69, smoke and nuke separately.
+4. Compare mode 1 detonation versus mode 2 movement; mode 0 disables shooting.
+5. Test impact on floor/wall and fuse expiry separately for HE/HK69.
+6. Test damage and impulse with 0, 100 and elevated percentages; check actual
+   health, not only hit sounds or logs. Compare self, teammate and enemy.
+7. Verify high knockback with a raised clamp and check fall damage separately.
+8. Repeat with modifiers disabled, then with bots and normal map rotation.
+9. Record map, game mode, exact CVAR values, client count and console errors.
+
+TROUBLESHOOTING
+Unknown CVAR: exec urtplus.cfg; use set to create values. Confirm server console,
+not a client console. Wrong settings: check later exec commands and saved configs.
+No projectile movement: check mode 2, weapon impulse, ground override, cooldown,
+shot radius, and whether the shot uses an eligible firing hook.
+No extra player impulse: check master switch, clamp, stock suppression and team
+protection. High multiplier alone cannot restore a suppressed stock impulse.
+Unexpected damage: check relationship override (-1 inherits), actual health,
+fall damage and whether the source is HE/HK69/kick rather than another weapon.
+VM_CompileX86 bad opcode 1: remove old Stage 2C and use Stage 2D. Check all PK3
+search directories for conflicting QVMs. Do not install internal test builds.
+Map not starting: ensure map command runs after configuration; verify map exists.
+If startup fails, restore stock QVM and compare same map/configuration.
+
+No new client protocol, automatic downloads, bot training or engine replacement
+is required. Compatibility beyond the tested 4.3.4 environment is unverified.

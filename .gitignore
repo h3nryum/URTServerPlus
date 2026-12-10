@@ -1,0 +1,7 @@
+*.log
+*.tmp
+*.zip
+q3ut4/q3config.cfg
+q3ut4/server.cfg
+q3ut4/autoexec.cfg
+.env
