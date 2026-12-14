@@ -1,58 +1,58 @@
-URTServerPlus v0.1 — GP15B (Stage 2D)
-=====================================
-Server-side gameplay modification for Urban Terror 4.3.4.
+# URTServerPlus v0.1-rc1 — What changed
 
-WHAT IT DOES
-Shoot grenades to detonate them or redirect their flight. Bounce, ground lift,
-friction and weapon-specific impulses allow grenade juggling and "Flubber physics".
-HE and HK69 have independent impact, fuse, radius and launch-speed settings.
-Damage and player knockback can be tuned separately, including harmless kicks
-and grenade jumping with different friendly and enemy damage.
-Nuke projectiles can be redirected while retaining linear flight.
-No modified client is required.
+**Current prerelease:** [v0.1-rc1 and Windows server download](https://github.com/h3nryum/URTServerPlus/releases/tag/v0.1-rc1). The [GP15B upload](https://github.com/h3nryum/URTServerPlus/releases/tag/v0.1-GP15B) is an older preview.
 
-INSTALLATION
-1. Stop your server and back up its configuration.
-2. Extract the release into the Urban Terror root containing q3ut4.
-3. Keep stock game files.
-4. Run Start-URTServerPlus.cmd on Windows. For other executable names or Linux,
-   use your existing dedicated executable with these arguments:
-   +set dedicated 2 +set fs_game q3ut4 +set vm_game 2 +set sv_maxclients 16 +exec urtplus_server.cfg
-5. Connect using a compatible stock client. Check server console for errors.
+## Explosives and weapon controls
 
-CONFIGURATION
-q3ut4/urtplus_server.cfg: server name, slots, passwords, game mode and map.
-q3ut4/urtplus.cfg: all URTPlus gameplay settings. Edit and run:
-   exec urtplus.cfg
-from the server console. This explicitly creates custom CVARs; they are not
-all automatically registered. Use set NAME "VALUE" to change one live, and
-NAME alone to inspect it. Save changes to the file for subsequent launches.
-For remote administration use authenticated RCON. Do not share RCON passwords.
-The launcher supplies 16 slots; update both launcher and server config when
-changing slots, then restart the process. Keep map startup after config loading.
+- Shoot and redirect grenades and C4. Grenade controls cover hit radius, per-weapon air and ground impulses, cooldown, additive motion, lift, maximum speed, bounce, friction and stop speed. C4 has its own shootable toggle.
+- Independent HE, HK69 and kick damage and knockback. Configure teammate and enemy damage scaling, a knockback clamp, and knockback-only play. HE and HK69 also have adjustable radius, fuse, throw or launch speed, and impact detonation.
+- Optional explosive Benelli slugs, with separate direct-hit damage, splash damage, radius and knockback settings. Explosive slugs are off by default.
+- Landing protection for the first landing after a Benelli, HE or HK69 blast launch, including related leg injury and bleeding. Ordinary fall damage remains configurable separately.
+- Adjustable scoped airborne spread, FR-F1 bleeding and armor penetration, and Benelli bleeding.
+- Adjustable player penetration for the FR-F1, SR8 and normal Benelli slugs. The first hit uses full calculated damage. The second defaults to 60%, and later hits to 30%. Each weapon has its own penetration limit and can receive collateral kill credit. Penetration is off by default.
 
-SHIPPED EXPERIENCE
-CTF on Casa, 16 slots, 20 server FPS, no automatic bots, friendly fire off.
-Grenade redirection enabled, customized ground impulses, friction 10%, stop
-speed 5, ground lift 200, speed cap 10000. Impact detonation and combat
-multipliers disabled. This is NOT a completely stock physics preset.
+## Movement, inventory and chat
 
-READ NEXT
-SETTINGS_REFERENCE.txt — every shipped custom setting, units and interactions.
-GAMEPLAY_PRESETS.txt — copy/paste examples and reset instructions.
-SERVER_ADMIN_AND_TESTING.txt — server settings, diagnostics and limitations.
-DEVELOPMENT_NOTES.txt — implementation, source layout and release provenance.
+- Server-wide infinite stamina, unlimited wall jumps and no-fall-damage toggles (`sv_infiniteStamina`, `sv_infiniteWallJumps`, `sv_nofallDamage`).
+- Knife inventory restriction and a scope restriction toggle. ( scope restriction is not the best honestly)
+- Colored player names and chat, command visibility controls and private command replies. The reply label is configurable with `sv_chatName`.
 
-UNINSTALL
-Stop server; remove the Stage 2D PK3, urtplus.cfg, urtplus_server.cfg and launcher.
-Start with your original server config. Remove internal source/docs if desired.
-Do not remove stock PK3s. Existing server.cfg and q3config.cfg are not replaced.
+## Built-in player commands
 
-RELEASE STATUS
-Stage 2D was tested by the project operator in gameplay, including harmless
-kicks and bot stress testing. Not every setting combination has been tested.
-Windows launcher has not been independently runtime-tested here.
-C4, neural bots, new client gear and future game modes are not supported features
-of this release. Historical code may remain in the binary and source archive.
-Modified proprietary game bytecode: verify applicable redistribution permissions
-before publishing. No claim of official Urban Terror endorsement.
+| Commands | What they do |
+| --- | --- |
+| `!help` / `!h` | List commands or show command help. |
+| `!urt` | Show the service name and uptime. |
+| `!players` | List connected player slots. |
+|  `!nextmap` / `!next`, `!maps` | Show the next map and the configured map rotation. |
+| `!rules` / `!r`, `!time` | Show server rules or local time using `sv_timeZone`. |
+| `!register`, `!regtest`, `!seen` | Register a local profile, check its role, and look up when a player was last seen. |
+| `!stats [player]`, `!urtstats [player]`, `!spree [player]` | Show player stats, historical stats, or a recorded win/loss streak. Historical stats can be disabled server-wide. |
+| `!teams [now\|all]`, `!advise` / `!paadvise` | Compare team impact from the current round or history, and show balance advice. |
+| `!paversion` / `!paver` | Show the built-in team-command version. |
+| `!forgive` / `!f`, `!forgiveall` / `!fa`, `!forgivelist` / `!fl`, `!forgiveprev` / `!fp` | Review or forgive team-damage penalties. |
+| `!grudge`, `!autoforgive` | Set forgiveness preferences, subject to server policy. |
+
+## Administration and moderation
+
+- Local-first `!setupadmin` provisions the initial superuser. Staff and owner permissions control administrative actions. Use `!setrole` and `!rolelist` to manage and inspect role assignments.
+- `!warn`, `!clear`, `!kick`, `!tempban` / `!tb`, `!ban` / `!b`, `!unban`, and `!banlist`. Bans persist in SQLite, temporary bans expire, and moderation actions and reasons are audited.
+- `!banall` / `!ball` creates a bulk-ban proposal. Use `!banconfirm` or `!bancancel` to act on it.
+- `!balance` / `!bal`, `!shuffle` / `!sk`, `!autoshuffle` / `!ask`, and `!unshuffle` / `!unsk` use the team skill data. The older `!pa*` aliases remain available.
+- `!force all free` / `!paforce all free` releases team locks. Staff can use `!ident` / `!id` / `!paident` to inspect a player’s identity.
+- Forgiveness refunds eligible team damage from the kick penalty. Servers can configure automatic forgiveness by damage-type mask, a repeat limit, and a manual forgiveness window.
+
+## Persistent stats and skill
+
+- The local SQLite worker stores profiles, roles, moderation, combat, rounds, and skill data.
+- Damage stats count HP actually lost. Round summaries and player lookups include supported objectives such as flag captures, Bomb plants and defuses.
+- The skill pass includes results, participation time, switches, damage assists and objective contributions. Team commands can use current or historical data.
+- Detailed stat history has retention limits and roll-up support. Streaks, profiles, and historical stats all use the same local store.
+
+## Server and build changes
+
+- The server defaults to 20 Hz and supports opt-in 40 Hz. The release keeps bounded catch-up processing for overloaded frames and makes the bang-command dispatcher work with the chat visibility setting.
+- Optional diagnostics are off in the supplied release config. SQLite collection stays on.
+- The source build includes the engine, generated editable gameplay C, 25 named editable hooks, and the Python worker.
+
+[Server launch guide](RUN-SERVER.md) · [Optional settings and reset values](config/urtplus-reset.cfg) · [Release notes](RELEASE-NOTES.md)

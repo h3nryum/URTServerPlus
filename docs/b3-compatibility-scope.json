@@ -1,0 +1,115 @@
+{
+  "reference": "B3 admin, PowerAdminUrT, teamkill, and XLRstats compatibility",
+  "reply": "Private in-game chat. Default label UrT, customizable via sv_chatName.",
+  "phases": [
+    {
+      "name": "Public commands",
+      "live": [
+        "!help",
+        "!players",
+        "!next",
+        "!nextmap",
+        "!h",
+        "!help <command|level>",
+        "!urt",
+        "!rules",
+        "!r",
+        "!time",
+        "!maps [page]",
+        "!time [local|UTC|offset]"
+      ],
+      "pending": []
+    },
+    {
+      "name": "Persistent player identity and authorization",
+      "pending": [
+        "Verify role grants with a live authenticated UrT account"
+      ],
+      "storage": "SQLite profile and role records. One local superuser manages grants keyed to server-verified UrT logins.",
+      "live": [
+        "!register",
+        "!regtest",
+        "!seen <name>",
+        "!setupadmin",
+        "!setrole <UrT login> <admin|staff|player>",
+        "!rolelist [page]",
+        "Verified account roles in !regtest"
+      ]
+    },
+    {
+      "name": "Moderation and audit",
+      "pending": [],
+      "authorization": "Moderation is available to the local superuser and verified admin/staff accounts. Only the local superuser manages grants. Bans are keyed to the UrT game profile ID. Bulk bans require reviewing every preview page and supplying its confirmation code.",
+      "live": [
+        "!warn",
+        "!clear",
+        "!kick",
+        "Local superuser gating, connection-safe targeting and SQLite action audit",
+        "!tempban",
+        "!tb",
+        "!ban",
+        "!b",
+        "Persistent profile bans, UTC expiry and audited reasons",
+        "!banall",
+        "!ball",
+        "!banconfirm",
+        "!bancancel",
+        "!banlist [page]",
+        "!unban <player or profile ID>",
+        "Connection-bound bulk preview and per-target audit"
+      ]
+    },
+    {
+      "name": "Statistics",
+      "pending": [],
+      "storage": "Local SQLite keeps detailed events for 90 days and compacts older completed rounds into UTC calendar-quarter totals and hit counts. Lifetime totals are preserved.",
+      "live": [
+        "!stats",
+        "!stats <name>",
+        "end-of-round summary",
+        "!urtstats",
+        "!urtstats <name>",
+        "!spree",
+        "!spree <name>",
+        "Team results, sampled participation and switches, damage assists, objective credits, and per-mode historical ratings",
+        "Combat detail storage target and ingested mailbox archive retention"
+      ],
+      "skill_storage": "Buffered game events at 250ms with SQLite transactions per ingest batch. Team rosters are sampled every two seconds."
+    },
+    {
+      "name": "Team damage",
+      "pending": [],
+      "live": [
+        "!forgive",
+        "!f",
+        "!forgiveall",
+        "!fa",
+        "!forgivelist",
+        "!fl",
+        "!forgiveprev",
+        "!fp",
+        "!grudge",
+        "Stock teamkill counter refunds with a configurable kick grace",
+        "!autoforgive [on|off|default]"
+      ],
+      "storage": "Per-victim SQLite ledger scoped to the current server session. Entries expire after ten minutes without further team damage unless grudged."
+    },
+    {
+      "name": "PowerAdminUrT",
+      "pending": [],
+      "authorization": "The local superuser and verified admin/staff may change teams or request private connection identity. Unshuffle restores the last valid recorded shuffle.",
+      "live": [
+        "!paadvise / !advise (team counts and current match score averages)",
+        "!paversion / !paver",
+        "!teams [now|all], server default sv_teamsDefault",
+        "!paadvise all / !advise all (one move or swap recommendation using historical ratings)",
+        "!balance / !pabalance / !bal",
+        "!shuffle / !paskuffle / !sk",
+        "!autoshuffle / !paautoskuffle / !ask",
+        "!unshuffle / !paunskuffle / !unsk",
+        "!force all free / !paforce all free",
+        "!ident / !paident / !id"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,456 @@
+{
+  "program_sha256": "a3c0937edfddfc3f1cc0f9f23305718e145a41422f4bd3b3cfb9275fcc779f70",
+  "hooks": [
+    {
+      "name": "server_tick_rate_register",
+      "entry": 2748,
+      "resume": 2752,
+      "on_true": 2764,
+      "entry_ops": [["CONST", "34091084"], ["LOAD4", "0"], ["CONST", "20"], ["EQ", "2764"]],
+      "source": "server_tick_rate.c",
+      "parameters": [],
+      "frame_inputs": [],
+      "return": "int"
+    },
+    {
+      "name": "server_tick_rate_update",
+      "entry": 3151,
+      "resume": 3155,
+      "on_true": 3167,
+      "entry_ops": [["CONST", "34091084"], ["LOAD4", "0"], ["CONST", "20"], ["EQ", "3167"]],
+      "source": "server_tick_rate.c",
+      "parameters": [],
+      "frame_inputs": [],
+      "return": "int"
+    },
+    {
+      "name": "penetration_damage_scale",
+      "entry": 348311,
+      "frame": 16,
+      "source": "penetration_policy.c",
+      "define": null,
+      "parameters": [
+        "int",
+        "int",
+        "int"
+      ],
+      "return": "int"
+    },
+    {
+      "name": "explosion_percent",
+      "entry": 348374,
+      "frame": 8,
+      "source": "explosion_percent.c",
+      "define": null,
+      "parameters": [
+        "float",
+        "int"
+      ],
+      "return": "float"
+    },
+    {
+      "name": "radial_falloff",
+      "entry": 348405,
+      "frame": 12,
+      "source": "radial_channel.c",
+      "define": null,
+      "parameters": [
+        "float",
+        "float"
+      ],
+      "return": "float"
+    },
+    {
+      "name": "armor_interpolation",
+      "entry": 348440,
+      "frame": 12,
+      "source": "combat_policies.c",
+      "define": "ARMOR_INTERPOLATE",
+      "parameters": [
+        "float",
+        "float",
+        "int"
+      ],
+      "return": "float"
+    },
+    {
+      "name": "explosion_knockback",
+      "entry": 348484,
+      "frame": 20,
+      "source": "combat_policies.c",
+      "define": "EXPLOSION_KNOCKBACK",
+      "parameters": [
+        "float",
+        "float",
+        "int",
+        "int"
+      ],
+      "return": "float"
+    },
+    {
+      "name": "benelli_splash_health",
+      "entry": 348546,
+      "frame": 8,
+      "source": "combat_policies.c",
+      "define": "BENELLI_HEALTH",
+      "parameters": [
+        "float",
+        "float"
+      ],
+      "return": "int"
+    },
+    {
+      "name": "blast_launch",
+      "entry": 348556,
+      "frame": 40,
+      "source": "combat_policies.c",
+      "define": "BLAST_LAUNCH",
+      "parameters": [
+        "char *",
+        "const float *",
+        "float",
+        "int",
+        "int",
+        "BlastLandingState *"
+      ],
+      "return": "void"
+    },
+    {
+      "name": "penetration_hit_capture",
+      "entry": 348981,
+      "frame": 28,
+      "source": "combat_events.c",
+      "define": "PENETRATION_CAPTURE",
+      "parameters": [
+        "TracePenetration *",
+        "int",
+        "const int *",
+        "const int *"
+      ],
+      "return": "int"
+    },
+    {
+      "name": "trace_bounds",
+      "entry": 349625,
+      "frame": 92,
+      "source": "stock_trace_lifecycle.c",
+      "define": "TRACE_BOUNDS",
+      "parameters": [
+        "char *",
+        "int"
+      ],
+      "return": "void"
+    },
+    {
+      "name": "publish_model_hit",
+      "entry": 350357,
+      "frame": 12,
+      "source": "stock_bullet_trace.c",
+      "define": "MODEL_HIT_RESULT",
+      "parameters": [
+        "char *",
+        "const char *",
+        "const char *"
+      ],
+      "return": "int"
+    },
+    {
+      "name": "model_hit_order",
+      "entry": 351095,
+      "frame": 60,
+      "source": "stock_model_hit_order.c",
+      "define": null,
+      "parameters": [
+        "char *"
+      ],
+      "return": "void"
+    },
+    {
+      "name": "model_pose",
+      "entry": 351601,
+      "frame": 208,
+      "source": "stock_model_pose.c",
+      "define": null,
+      "parameters": [
+        "char *",
+        "const char *"
+      ],
+      "return": "void"
+    },
+    {
+      "name": "node_triangle",
+      "entry": 352082,
+      "frame": 144,
+      "source": "stock_node_collision.c",
+      "define": "NODE_TRIANGLE",
+      "parameters": [
+        "const Vector3 *",
+        "const Vector3 *",
+        "const Vector3 *",
+        "TriangleIntersection *"
+      ],
+      "return": "int"
+    },
+    {
+      "name": "node_hit_record",
+      "entry": 352468,
+      "frame": 24,
+      "source": "stock_node_collision.c",
+      "define": "NODE_HIT_RECORD",
+      "parameters": [
+        "char *",
+        "int",
+        "const Vector3 *",
+        "float"
+      ],
+      "return": "void"
+    },
+    {
+      "name": "trace_skip_entity",
+      "entry": 349945,
+      "frame": 20,
+      "source": "stock_trace_lifecycle.c",
+      "define": "TRACE_SKIP",
+      "parameters": [
+        "char *",
+        "char **",
+        "int *",
+        "EntityLink"
+      ],
+      "return": "int"
+    },
+    {
+      "name": "trace_relink_entities",
+      "entry": 349994,
+      "frame": 16,
+      "source": "stock_trace_lifecycle.c",
+      "define": "TRACE_RELINK",
+      "parameters": [
+        "char **",
+        "int",
+        "EntityLink"
+      ],
+      "return": "void"
+    },
+    {
+      "name": "model_ray",
+      "entry": 350716,
+      "frame": 48,
+      "source": "stock_model_breakables.c",
+      "define": "MODEL_RAY",
+      "parameters": [
+        "const char *",
+        "const float *",
+        "const float *",
+        "float *",
+        "SquareRoot"
+      ],
+      "return": "pointer"
+    },
+    {
+      "name": "model_scratch",
+      "entry": 350866,
+      "frame": 28,
+      "source": "stock_model_breakables.c",
+      "define": "MODEL_SCRATCH",
+      "parameters": [
+        "int",
+        "const char *",
+        "ClearMemory"
+      ],
+      "return": "void"
+    },
+    {
+      "name": "node_triangle_vertices",
+      "entry": 23929,
+      "resume": 24515,
+      "entry_ops": [
+        [
+          "LOCAL",
+          "260"
+        ],
+        [
+          "LOCAL",
+          "152"
+        ]
+      ],
+      "source": "stock_triangle_vertices.c",
+      "return": "void",
+      "parameters": [
+        "const char *",
+        "const char *",
+        "const int *",
+        "const float *",
+        "const float *",
+        "float *"
+      ],
+      "frame_inputs": [
+        152,
+        440,
+        148,
+        {
+          "address": 84
+        },
+        {
+          "address": 132
+        },
+        {
+          "address": 212
+        }
+      ]
+    },
+    {
+      "name": "node_surface_contact",
+      "entry": 24822,
+      "resume": 25137,
+      "entry_ops": [
+        [
+          "LOCAL",
+          "364"
+        ],
+        [
+          "LOCAL",
+          "212"
+        ]
+      ],
+      "source": "stock_node_contact.c",
+      "define": "NODE_CONTACT",
+      "parameters": [
+        "const HitVector *",
+        "float",
+        "float",
+        "HitVector *",
+        "HitVector *",
+        "SquareRoot"
+      ],
+      "frame_inputs": [
+        {
+          "address": 212
+        },
+        256,
+        264,
+        {
+          "address": 388
+        },
+        {
+          "address": 400
+        },
+        {
+          "constant": -107
+        }
+      ],
+      "return": "void"
+    },
+    {
+      "name": "node_hit_extremes",
+      "entry": 25162,
+      "resume": 25223,
+      "entry_ops": [
+        [
+          "LOCAL",
+          "268"
+        ],
+        [
+          "LOAD4",
+          "0"
+        ]
+      ],
+      "source": "stock_node_contact.c",
+      "define": "NODE_EXTREMES",
+      "parameters": [
+        "char *",
+        "float",
+        "float *",
+        "float *",
+        "const HitVector *",
+        "const HitVector *",
+        "int",
+        "const char *",
+        "int *"
+      ],
+      "frame_inputs": [
+        452,
+        268,
+        {
+          "address": 172
+        },
+        {
+          "address": 176
+        },
+        {
+          "address": 400
+        },
+        {
+          "address": 388
+        },
+        160,
+        168,
+        {
+          "address": 164
+        }
+      ],
+      "return": "void"
+    },
+    {
+      "name": "bullet_team_damage_gate",
+      "entry": 292616,
+      "resume": 292675,
+      "on_true": 292671,
+      "entry_ops": [
+        [
+          "LOCAL",
+          "72"
+        ],
+        [
+          "LOCAL",
+          "132"
+        ]
+      ],
+      "source": "stock_bullet_team_damage.c",
+      "parameters": [
+        "const char *",
+        "const char *"
+      ],
+      "frame_inputs": [
+        48,
+        132
+      ],
+      "return": "int"
+    },
+    {
+      "name": "bullet_hit_feedback",
+      "entry": 292955,
+      "resume": 293123,
+      "entry_ops": [
+        [
+          "LOCAL",
+          "44"
+        ],
+        [
+          "LOAD4",
+          "0"
+        ]
+      ],
+      "source": "stock_bullet_feedback.c",
+      "parameters": [
+        "char *",
+        "const int *",
+        "const char *",
+        "const char *",
+        "int",
+        "int",
+        "float"
+      ],
+      "frame_inputs": [
+        44,
+        {"address": 136},
+        48,
+        132,
+        92,
+        60,
+        56
+      ],
+      "return": "void"
+    }
+  ]
+}

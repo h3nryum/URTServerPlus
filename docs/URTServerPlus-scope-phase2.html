@@ -1,0 +1,477 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>URTServerPlus • Scope and progress</title><style>
+:root{color-scheme:dark;font:15px/1.6 system-ui,sans-serif;background:#212121;color:#ececec}*{box-sizing:border-box}body{max-width:950px;margin:auto;padding:32px 20px}h1{font-size:28px;margin:0}p,small{color:#aaa}header{margin-bottom:24px}button{background:#303030;border:1px solid #505050;border-radius:8px;color:inherit;padding:8px 12px;cursor:pointer}button:hover{background:#414141}button:focus-visible,summary:focus-visible,input:focus-visible{outline:2px solid #6ed4a0;outline-offset:4px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.panel{background:#292929;border:1px solid #414141;border-radius:14px;padding:16px;margin:12px 0}details details{margin:8px 0 8px 12px;border-left:1px solid #484848;padding-left:12px}summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;padding:8px 0}summary:before{content:'›';color:#aaa;font-size:22px;line-height:1}details[open]>summary:before{transform:rotate(90deg)}summary::-webkit-details-marker{display:none}.count{margin-left:auto;color:#aaa;font-size:12px;white-space:nowrap}.task{display:flex;align-items:flex-start;gap:10px;padding:7px 0;cursor:pointer}.task input{appearance:none;width:19px;height:19px;flex:none;border:1.5px solid #777;border-radius:50%;margin:3px 0;cursor:pointer}.task input:checked{background:#55bd89;border-color:#55bd89;box-shadow:inset 0 0 0 3px #292929}.task:has(input:checked) span{color:#a7b9ae}.bar{height:8px;background:#444;border-radius:10px;overflow:hidden}.bar i{display:block;height:100%;background:#55bd89;transition:width .2s}.big{font-size:30px;font-weight:600}.tag{font-size:12px;color:#9edbb9}.note{font-size:13px;color:#aaa}.hidden{display:none}footer{margin-top:30px;color:#999;font-size:12px}
+.overview{display:grid;grid-template-columns:1.2fr 1fr;gap:12px;margin-bottom:16px}
+.overview .panel{margin:0}h2{font-size:18px;margin:0 0 8px}
+.overview p{margin:6px 0;color:#c1c1c1}a{color:#9edbb9}
+code{overflow-wrap:anywhere}main{scroll-margin-top:16px}
+@media(max-width:660px){.overview{grid-template-columns:1fr}body{padding:22px 16px}}
+@media print{.toolbar,footer{display:none}body{color:#161616;background:#fff}.panel{background:#fff;color:#161616;border-color:#aaa}.overview p{color:#333}}
+</style></head><body><header><div class="tag">URTSERVERPLUS / RELEASE READINESS</div>
+
+<h1>Scope and progress</h1><p>Phase 1 carryover and Phase 2 acceptance</p>
+
+<p class="tag"><time datetime="2026-12-13">December 13, 2026</time> · Local validation</p></header>
+
+<section class="panel"><h2>Candidate sequence</h2><p>Build and verify locally, run the logged acceptance build, then wait for Henry’s confirmation before disabling diagnostics and labeling the public package RC1.</p><p>Vik’s overlay is a local diagnostic dependency. Manager remains a separate handoff.</p></section>
+
+<section class="panel" aria-label="Scope progress"><div class="big" id="percent"></div><div id="total"></div><div class="bar"><i id="bar"></i></div><p id="shotgun"></p><div class="toolbar"><button id="expand">Expand all</button><button id="collapse">Collapse all</button><button id="pending">Pending only</button><button id="export">Export progress</button><button id="import">Import progress</button><button id="reset">Reset to baseline</button><input type="file" id="file" accept="application/json" hidden></div><small id="status" role="status"></small></section><main id="tree"></main><footer>Checked tasks are implemented or previously verified at the level stated. Open verification tasks remain visible. Progress counts tasks equally. Checkboxes save locally when supported. Phase 1 history remains in the December 11 tracker.</footer><script>
+// Stable IDs preserve completion state when task labels or nesting change.
+const t=(id,label,done=false)=>({id,label,done});const g=(id,label,children)=>({id,label,children});
+const data=[g('base','GP15B • Core gameplay',[t('b1','Shoot grenades and C4',true),t('b2','Independent HE damage and knockback',true),t('b3','Independent HK69 damage and knockback',true),t('b4','Independent kick damage and knockback',true),t('b5','Friendly and enemy damage multipliers',true),t('b6','Configurable knockback clamp',true),t('b7','Grenade bounce and friction',true)]),g('stage1','GP15D • Stage 1 weapon controls',[t('d1','Scoped airborne accuracy',true),t('d2','FRF1 bleeding',true),t('d3','FRF1 armor penetration',true),t('d4','Benelli bleeding',true)]),g('stage2','GP15D • Stage 2 — Explosive Benelli slugs',[g('s-found','1. Recover and validate foundation',[t('s1','Recover revision 5 source archive',true),t('s2','Recover initialization archive',true),t('s3','Verify GP15B base identity and assemble revision 5',true),t('s4','Locate existing health and knockback dispatcher hooks',true),t('s5','Confirm radius dispatcher and falloff locations',true)]),g('s-settings','2. Settings and helper functions',[t('s6','Define explosive toggle (default 0)',true),t('s7','Define explosion damage percentage (50)',true),t('s8','Define radius percentage (30)',true),t('s9','Define knockback percentage (100)',true),t('s10','Define direct damage toggle (1)',true),t('s11','Assemble standalone radius and channel helpers',true),t('s12','Verify live CVAR reads and bounds in integrated build')]),g('s-impact','3. Bullet impact hook',[t('s13','Trace Benelli weapon ID through bullet firing path',true),t('s14','Identify final impact and trace result fields',true),t('s15','Confirm one explosion per slug, including penetration behavior'),t('s16','Reject sky and no-impact traces',true),t('s17','Gate hook by Benelli weapon and explosive toggle',true),t('s18','Preserve stock behavior for disabled mode and other weapons',true)]),g('s-dispatch','4. Damage and knockback integration',[t('s19','Identify safe distinct Benelli splash source',true),t('s20','Connect impact to stock radius damage dispatcher',true),t('s21','Connect Benelli health damage channel',true),t('s22','Connect Benelli knockback channel',true),t('s23','Preserve zero-damage knockback-only route',true),t('s24','Apply radius scaling and falloff',true),t('s25','Preserve team rules and knockback clamp'),t('s26','Preserve attacker attribution and prevent recursive splash',true),t('s27','Implement optional direct slug damage without suppressing splash',true)]),g('s-fx','5. Effects and compatibility',[t('s28','Select stock explosion visual event',true),t('s29','Connect stock explosion sound'),t('s30','Verify event origin and one event per impact',true),t('s31','Check unmodified client compatibility',true)]),g('s-build','6. Build and static verification',[t('s32','Assemble integrated QVM',true),t('s33','Verify branch targets, stack and frame behavior',true),t('s34','Verify expected original instruction changes and data preservation',true),t('s35','Run helper and dispatcher regression tests',true),t('s36','Package test PK3 with settings and rollback instructions',true)]),g('s-test','7. Henry’s in-game shotgun fun',[t('s37','Server starts and unmodified client connects',true),t('s38','Normal Benelli works with explosive mode disabled',true),t('s39','Explosions on walls, floors and players'),t('s40','Reject sky and invalid traces in the Benelli bytecode check',true),t('s41','Verify independent splash channels offline and confirm knockback-only in Casa',true),t('s42','Self-knockback and team/enemy behavior'),t('s43','Radius and falloff controls'),t('s44','Direct slug damage on/off',true),t('s45','Live CVAR changes and kill attribution'),t('s46','Regression: SPAS, HE, HK69, C4, kick and bots'),t('s47','Approve Stage 2 playable milestone')])]),g('stageE','GP15E • MinMod compatibility',[t('e1','Offline alias state and polling prototype',true),g('e-alias','Live aliases',[t('e2','Integrate alias polling into QVM',true),t('e3','Infinite stamina: g_stamina / sv_infiniteStamina',true),t('e4','No fall damage: g_fallDamagePercent / sv_nofallDamage',true),t('e5','Restore previous finite values when aliases disabled',true)]),g('e-controls','Gameplay restrictions',[t('e6','Wall-jump controls',true),t('e7','Knife removal / restriction',true),t('e8','Scope removal / restriction',true)]),g('e-chat','Chat compatibility',[t('e9','Colored names and chat',true),t('e10','Chat visibility controls',true),t('e11','In-game compatibility and regression testing')])]),g('release','Distribution and Manager handoff',[t('r1','Settings initialization generator',true),t('r2','Generated initialization configuration',true),t('r3','Automatic installer initialization'),t('r4','Final combined QVM and PK3'),t('r5','Final defaults, ranges, aliases and dependencies'),t('r6','Full regression and clean-install tests'),t('r7','Manager v0.23 handoff in separate conversation')])];
+data.splice(data.length - 1, 0, g('penetration','Player penetration and collateral kills',[
+  t('penetration-implemented','Adjustable FR-F1, SR8, and normal Benelli penetration with complete stock hit records',true),
+  t('penetration-bytecode','Verify ordered hits, stock fallbacks, and per-weapon depths up to eight extra targets offline',true),
+  t('penetration-live','Confirm three kills and correct weapon credit per shot in a dedicated match',true),
+  t('penetration-client','Verify manual same-frame collateral credit for FR-F1, SR8, and Benelli',true)
+]));
+data.splice(data.length - 1, 0, ...[
+  {
+    "id": "playtest-updates",
+    "label": "GP15E playtest fixes",
+    "children": [
+      {
+        "id": "verified-playtest-1",
+        "label": "Protect the first landing after a Benelli, HE grenade or HK69 blast launch",
+        "done": true
+      },
+      {
+        "id": "verified-playtest-2",
+        "label": "Suppress the matching landing injury and bleeding while preserving ordinary falls",
+        "done": true
+      },
+      {
+        "id": "verified-playtest-3",
+        "label": "Log actual HP lost for combat stats",
+        "done": true
+      },
+      {
+        "id": "verified-playtest-4",
+        "label": "Resolve the modded audio dropout by reusing the append handle",
+        "done": true
+      },
+      {
+        "id": "verified-playtest-5",
+        "label": "Compare stock and modded Casa audio with matching six-bot sessions",
+        "done": true
+      },
+      {
+        "id": "remaining-playtest-1",
+        "label": "Reproduce the reported flag-capture hitch in a populated match",
+        "done": false
+      },
+      {
+        "id": "remaining-playtest-2",
+        "label": "Measure capture timing and client frame gaps at the same time",
+        "done": false
+      },
+      {
+        "id": "remaining-playtest-3",
+        "label": "Validate live 16-player network latency and jitter",
+        "done": false
+      }
+    ]
+  },
+  {
+    "id": "public",
+    "label": "Public commands",
+    "children": [
+      {
+        "id": "public-live-1",
+        "label": "!help / !h, including help for an individual command",
+        "done": true
+      },
+      {
+        "id": "public-live-2",
+        "label": "!players",
+        "done": true
+      },
+      {
+        "id": "public-live-3",
+        "label": "!next / !nextmap",
+        "done": true
+      },
+      {
+        "id": "public-live-4",
+        "label": "!maps [page] with map-cycle caching across fast restarts",
+        "done": true
+      },
+      {
+        "id": "public-live-5",
+        "label": "!urt and the customizable UrT reply label (sv_chatName)",
+        "done": true
+      },
+      {
+        "id": "public-live-6",
+        "label": "!rules / !r",
+        "done": true
+      },
+      {
+        "id": "public-live-7",
+        "label": "!time [local|UTC|offset] with server setting sv_timeZone",
+        "done": true
+      },
+      {
+        "id": "public-live-8",
+        "label": "Private in-game chat replies",
+        "done": true
+      }
+    ]
+  },
+  {
+    "id": "profiles",
+    "label": "Persistent player identity and authorization",
+    "children": [
+      {
+        "id": "profile-live-1",
+        "label": "!register",
+        "done": true
+      },
+      {
+        "id": "profile-live-2",
+        "label": "!regtest",
+        "done": true
+      },
+      {
+        "id": "profile-live-3",
+        "label": "!seen <name>",
+        "done": true
+      },
+      {
+        "id": "profile-live-4",
+        "label": "!setupadmin",
+        "done": true
+      },
+      {
+        "id": "profile-pending-1",
+        "label": "Persistent grants for server-verified UrT account logins",
+        "done": true
+      },
+      {
+        "id": "profile-role-commands",
+        "label": "!setrole, !rolelist and verified role display in !regtest",
+        "done": true
+      },
+      {
+        "id": "profile-role-live-auth",
+        "label": "Verify roles with a live authenticated UrT account",
+        "done": false
+      }
+    ]
+  },
+  {
+    "id": "stats",
+    "label": "SQLite stats and skill ratings",
+    "children": [
+      {
+        "id": "stats-live-1",
+        "label": "!stats and !stats <name>, including plants and defuses",
+        "done": true
+      },
+      {
+        "id": "stats-live-2",
+        "label": "!urtstats and !urtstats <name>, controlled by sv_urtstats",
+        "done": true
+      },
+      {
+        "id": "stats-live-3",
+        "label": "End-of-round combat summaries",
+        "done": true
+      },
+      {
+        "id": "stats-live-4",
+        "label": "!spree and !spree <name> from completed FFA outcomes",
+        "done": true
+      },
+      {
+        "id": "stats-live-5",
+        "label": "Per-mode historical team ratings with provisional results",
+        "done": true
+      },
+      {
+        "id": "stats-live-6",
+        "label": "Two-second samples of team participation and team switches",
+        "done": true
+      },
+      {
+        "id": "stats-live-7",
+        "label": "Damage assists using actual enemy HP damage",
+        "done": true
+      },
+      {
+        "id": "stats-live-8",
+        "label": "Flag pickups, returns and captures plus Bomb plant and defuse counters",
+        "done": true
+      },
+      {
+        "id": "stats-live-9",
+        "label": "Bomb objective round results from the stock resolution helper",
+        "done": true
+      },
+      {
+        "id": "stats-live-10",
+        "label": "Buffered game writes and transactional SQLite ingestion",
+        "done": true
+      },
+      {
+        "id": "stats-live-11",
+        "label": "90-day detailed combat-event retention and UTC quarterly rollups",
+        "done": true
+      },
+      {
+        "id": "stats-pending-1",
+        "label": "Combat detail storage target and ingested mailbox archive retention",
+        "done": true
+      },
+      {
+        "id": "stats-pending-2",
+        "label": "Validate historical ratings with completed matches between human teams",
+        "done": false
+      },
+      {
+        "id": "stats-pending-3",
+        "label": "Run a full live match on the latest Bomb result build",
+        "done": false
+      },
+      {
+        "id": "stats-pending-4",
+        "label": "Extend streaks to team modes if needed",
+        "done": false
+      }
+    ]
+  },
+  {
+    "id": "teams",
+    "label": "PowerAdminUrT team commands",
+    "children": [
+      {
+        "id": "team-live-1",
+        "label": "!teams now / !teams all with sv_teamsDefault (0 current, 1 historical)",
+        "done": true
+      },
+      {
+        "id": "team-live-2",
+        "label": "!paadvise / !advise for current team counts and average scores",
+        "done": true
+      },
+      {
+        "id": "team-live-3",
+        "label": "!paadvise all / !advise all for one suggested move or swap",
+        "done": true
+      },
+      {
+        "id": "team-live-4",
+        "label": "!paversion / !paver",
+        "done": true
+      },
+      {
+        "id": "team-pending-1",
+        "label": "!balance / !pabalance / !bal",
+        "done": true
+      },
+      {
+        "id": "team-pending-2",
+        "label": "!shuffle / !paskuffle / !sk",
+        "done": true
+      },
+      {
+        "id": "team-pending-3",
+        "label": "!unshuffle / !paunskuffle / !unsk",
+        "done": true
+      },
+      {
+        "id": "team-pending-4",
+        "label": "!autoshuffle / !paautoskuffle / !ask",
+        "done": true
+      },
+      {
+        "id": "team-pending-5",
+        "label": "!force all free / !paforce all free",
+        "done": true
+      },
+      {
+        "id": "team-pending-6",
+        "label": "!ident / !paident / !id with restricted output",
+        "done": true
+      }
+    ]
+  },
+  {
+    "id": "moderation",
+    "label": "Moderation and audit",
+    "children": [
+      {
+        "id": "moderation-pending-1",
+        "label": "!warn",
+        "done": true
+      },
+      {
+        "id": "moderation-pending-2",
+        "label": "!clear",
+        "done": true
+      },
+      {
+        "id": "moderation-pending-3",
+        "label": "!kick",
+        "done": true
+      },
+      {
+        "id": "moderation-local-audit",
+        "label": "Local superuser gating, connection-safe targeting and SQLite action audit",
+        "done": true
+      },
+      {
+        "id": "moderation-pending-4",
+        "label": "!tempban / !tb",
+        "done": true
+      },
+      {
+        "id": "moderation-pending-5",
+        "label": "!ban / !b",
+        "done": true
+      },
+      {
+        "id": "moderation-ban-persistence",
+        "label": "Persistent profile bans, UTC expiry and audit reasons",
+        "done": true
+      },
+      {
+        "id": "moderation-pending-6",
+        "label": "!banall / !ball",
+        "done": true
+      },
+      {
+        "id": "moderation-pending-7",
+        "label": "Authorize staff actions and audit reasons and expiry",
+        "done": true
+      },
+      {
+        "id": "moderation-pending-8",
+        "label": "Confirm the target list before a bulk ban",
+        "done": true
+      },
+      {
+        "id": "moderation-ban-management",
+        "label": "!banconfirm, !bancancel, !banlist, and audited !unban",
+        "done": true
+      }
+    ]
+  },
+  {
+    "id": "team-damage",
+    "label": "Team damage",
+    "children": [
+      {
+        "id": "tk-pending-1",
+        "label": "!forgive / !f",
+        "done": true
+      },
+      {
+        "id": "tk-pending-2",
+        "label": "!forgiveall / !fa",
+        "done": true
+      },
+      {
+        "id": "tk-pending-3",
+        "label": "!forgivelist / !fl [page]",
+        "done": true
+      },
+      {
+        "id": "tk-pending-4",
+        "label": "!forgiveprev / !fp",
+        "done": true
+      },
+      {
+        "id": "tk-pending-5",
+        "label": "!grudge",
+        "done": true
+      },
+      {
+        "id": "tk-engine-policy",
+        "label": "Integrate tracked forgiveness with stock team-kill enforcement",
+        "done": true
+      }
+    ]
+  }
+]);
+const pendingPhase1 = n => {
+
+  if (!n.children) return n.done ? null : {...n};
+
+  const pending=n.children.map(pendingPhase1).filter(Boolean);
+
+  return pending.length ? {...n, children:pending} : null;
+
+};
+
+const phase1=g('phase1-open','Phase 1 · Outstanding only',data.map(pendingPhase1).filter(Boolean));
+
+const phase2=g('phase2','Phase 2 · Network validation and release candidate',[
+
+  g('phase2-evidence','Existing local evidence',[
+
+    t('p2-smoke','Replay a recorded Casa route and verify flag pickup, capture, Benelli and HE firing at 60 Hz',true),
+
+    t('p2-units','Run the 23 existing gameplay and SQLite worker regressions',true),
+
+    t('p2-split','Compare 20, 40, 60 and 125 settings under short load with split client/server affinity',true),
+
+    t('p2-passive','Verify passive NetLab captures from an unmodified stock 20 Hz server and our 40 Hz server',true),
+
+    t('p2-stock-client','Verify stock client connectivity to our 40 Hz engine',true)
+
+  ]),
+
+  g('phase2-code','Code and baseline verification',[
+
+    t('p2-chuck-pin','Pin Chuck and compare defaults, QVM cvar ownership, snapshot rate and pacing in source',true),
+
+    t('p2-chuck-build','Compile the pinned Chuck dedicated target and our acceptance engine locally',true),
+
+    t('p2-chuck-runtime','Compare both engines with the same gameplay QVM, stock clients and rate settings',true),
+
+    t('p2-scope','Keep release behavior at default 20 Hz and optional 40 Hz. Keep higher rates experimental',true),
+
+    t('p2-no-vik','Prepare the acceptance package without Vik’s client modules or debug event sender',true),
+
+    t('p2-ack','Validate first-ACK timestamps against the wire before treating them as RTT')
+
+  ]),
+
+  g('phase2-test','Acceptance checks',[
+
+    t('p2-command-routing','Fix MinMod chat interception and verify in-game help, player, stats, registration and role replies',true),
+
+    t('p2-live-commands','Verify actual private command replies, permissions and logged-in staff roles'),
+
+    t('p2-gameplay','Rerun targeted damage, splash, landing, penetration, normal weapon and movement toggle fixtures'),
+
+    t('p2-persistence','Verify SQLite match stats and moderation persistence across restart'),
+
+    t('p2-human','Play populated matches at 20 and 40 Hz with mixed latency, packet loss, flag captures and moving-target rewind'),
+
+    t('p2-install','Verify the exact candidate package on a clean runtime, including defaults, disabled features and rollback'),
+
+    t('p2-logging','Provide a logged launcher, reproducible checks and a straightforward shutdown option',true),
+
+    t('p2-approval','Receive Henry’s confirmation of the logged candidate',true)
+
+  ]),
+
+  g('phase2-publish','Public RC1',[
+
+    t('p2-disable','Disable optional diagnostics in the approved build and verify unchanged gameplay settings and install behavior',true),
+
+    t('p2-rc1-package','Package and locally verify RC1 for upload',true),
+    t('p2-rc1','Tag and publish RC1 after approval'),
+
+    t('p2-live-rc','Collect public live-server RC1 feedback before a stable release')
+
+  ])
+
+]);
+
+data.splice(0,data.length,phase1,phase2);
+
+const key='urtserverplus-scope-phase2-2026-12-13';const leaves=n=>n.children?n.children.flatMap(leaves):[n];const all=data.flatMap(leaves);let state={};let only=false;const $=id=>document.getElementById(id);function msg(s){$('status').textContent=s}try{state=JSON.parse(localStorage.getItem(key)||'{}')||{};if(typeof state!=='object'||Array.isArray(state))state={}}catch(e){msg('Local storage unavailable; use Export progress.')}const checked=n=>typeof state[n.id]==='boolean'?state[n.id]:n.done;function save(){try{localStorage.setItem(key,JSON.stringify(state));msg('Progress saved locally.')}catch(e){msg('Could not save locally; export a backup.')}}function el(tag,cls,txt){const e=document.createElement(tag);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}function render(n,top=false){if(n.children){const d=el('details',top?'panel':'');d.dataset.group=n.id;const s=el('summary');s.append(el('strong','',n.label),el('span','count'));d.append(s,...n.children.map(x=>render(x)));return d}const l=el('label','task');l.dataset.task=n.id;const c=el('input');c.type='checkbox';c.checked=checked(n);c.addEventListener('change',()=>{state[n.id]=c.checked;save();refresh()});l.append(c,el('span','',n.label));return l}function refresh(){const done=all.filter(checked).length;const pct=Math.round(done/all.length*100);$('percent').textContent=pct+'%';$('total').textContent=done+' / '+all.length+' tasks complete';$('bar').style.width=pct+'%';$('shotgun').textContent='Phase 1 lists outstanding items from the December 11 tracker. Phase 2 tracks acceptance and RC1.';function update(n){if(n.children){const d=document.querySelector('[data-group="'+n.id+'"]');const a=leaves(n),c=a.filter(checked).length;d.querySelector('summary .count').textContent=c+' / '+a.length;d.classList.toggle('hidden',only&&c===a.length);n.children.forEach(update)}else{const l=document.querySelector('[data-task="'+n.id+'"]');l.querySelector('input').checked=checked(n);l.classList.toggle('hidden',only&&checked(n))}}data.forEach(update)}$('tree').append(...data.map(n=>render(n,true)));document.querySelector('[data-group="phase2"]').open=true;refresh();$('expand').onclick=()=>document.querySelectorAll('details').forEach(d=>d.open=true);$('collapse').onclick=()=>document.querySelectorAll('details').forEach(d=>d.open=false);$('pending').onclick=()=>{only=!only;$('pending').textContent=only?'Show all tasks':'Pending only';refresh()};$('export').onclick=()=>{const blob=new Blob([JSON.stringify({version:1,progress:{...state,...Object.fromEntries(all.map(n=>[n.id,checked(n)]))}},null,2)],{type:'application/json'});const a=el('a');a.href=URL.createObjectURL(blob);a.download='URTServerPlus-scope-2026-12-11-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};$('import').onclick=()=>$('file').click();$('file').onchange=async()=>{try{const f=$('file').files[0];if(!f)return;const v=JSON.parse(await f.text());if(v.version!==1||!v.progress||typeof v.progress!=='object'||Array.isArray(v.progress))throw Error('Invalid backup');for(const [id,value] of Object.entries(v.progress))if(typeof value==='boolean'&&/^[a-z0-9-]+$/.test(id))state[id]=value;save();refresh();msg('Progress imported.')}catch(e){msg('Import failed: '+e.message)}finally{$('file').value=''}};$('reset').onclick=()=>{if(confirm('Reset all checkboxes to this snapshot baseline?')){state={};save();refresh()}};
+</script></body></html>
+
