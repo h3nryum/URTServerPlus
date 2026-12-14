@@ -4,6 +4,8 @@
 
 [Latest update](#latest-update-v01-rc1) · [All commands](#command-reference) · [Gameplay and stats features](#explosives-and-weapon-controls) · [Release history](#release-history)
 
+**After RC1 on main:** A server built from this branch can opt into sending up to 40 snapshots per second to remote stock clients with `sv_fps 40` and `sv_force40Snaps 1`. The option defaults to off and keeps the existing bandwidth limits. The published v0.1-rc1 executable predates this option.
+
 ## Latest update: v0.1-rc1
 
 - **40 Hz is opt-in.** The server starts at 20 Hz. Set `sv_fps 40` for 25 ms world steps, or set it back to `20` for 50 ms steps. Unsupported settings fall back to 20. The 40 Hz build also supports bounded catch-up work after server stalls. This release supports 20 and 40 Hz.

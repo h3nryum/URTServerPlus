@@ -594,6 +594,7 @@ Called by SV_SendClientSnapshot and SV_SendClientGameState
 */
 void SV_SendMessageToClient( msg_t *msg, client_t *client ) {
 	int			rateMsec;
+	int snapshotMsec;
 
 	if (client->demo_recording && !client->demo_waiting) {
 		SVD_WriteDemoFile(client, msg);
@@ -626,10 +627,15 @@ void SV_SendMessageToClient( msg_t *msg, client_t *client ) {
 	
 	// normal rate / snapshotMsec calculation
 	rateMsec = SV_RateMsec(client, msg->cursize);
+	snapshotMsec = client->snapshotMsec;
+	if (sv_force40Snaps->integer && sv_fps->integer == 40 &&
+		client->state == CS_ACTIVE && snapshotMsec > 25) {
+		snapshotMsec = 25;
+	}
 
-	if ( rateMsec < client->snapshotMsec * com_timescale->value) {
+	if ( rateMsec < snapshotMsec * com_timescale->value) {
 		// never send more packets than this, no matter what the rate is at
-		rateMsec = client->snapshotMsec * com_timescale->value;
+		rateMsec = snapshotMsec * com_timescale->value;
 		client->rateDelayed = qfalse;
 	} else {
 		client->rateDelayed = qtrue;

@@ -28,6 +28,7 @@ vm_t			*gvm = NULL;		// game virtual machine
 
 cvar_t	*sv_fps;
 cvar_t *sv_netlabTicks;
+cvar_t *sv_force40Snaps;
 cvar_t *sv_movementTrace;
 cvar_t *sv_firstAckTelemetry;
 cvar_t *sv_catchupTicks;
