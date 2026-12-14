@@ -270,7 +270,7 @@ def add_player_commands(b):
     advice = add_team_advice(b, literal, reply)
 
     pa_version = b.export('show_team_command_version', 104)
-    literal('URTServerPlus PowerAdminUrT-compatible commands, build 1.', 32)
+    literal('URTServerPlus team commands, build 1.', 32)
     send(112, 32)
     end(104)
 
@@ -336,8 +336,7 @@ def add_player_commands(b):
         '!time': 'Usage: !time [local|UTC|offset]. Example: !time -7',
         '!paadvise': '!paadvise [all]. Team counts or historical skill advice.',
         '!advise': '!advise is an alias for !paadvise.',
-        '!paversion': '!paversion shows the team command build.',
-        '!paver': '!paver is an alias for !paversion.',
+        '!urtspver': '!urtspver shows the team command build.',
         '!register': '!register saves your local player profile.',
         '!regtest': '!regtest shows your local role.',
         '!seen': 'Usage: !seen <player name>',
@@ -447,7 +446,7 @@ def add_player_commands(b):
     end(192)
     for branch in help_list:
         b.fix(branch)
-    literal('Commands: !help, !players, !nextmap, !maps, !urt, !rules, !time, !teams, !paadvise, !paversion', 48)
+    literal('Commands: !help, !players, !nextmap, !maps, !urt, !rules, !time, !teams, !paadvise, !urtspver', 48)
     send(200, 48)
     literal('Profiles and stats: !register, !regtest, !seen, !stats, !urtstats, !spree, !setupadmin', 48)
     send(200, 48)
@@ -495,7 +494,7 @@ def add_player_commands(b):
         ('!time', time, None), ('!time ', time, 6),
         ('!teams', teams, None), ('!teams ', teams, 7),
         ('!paadvise', advice, None), ('!advise', advice, None),
-        ('!paversion', pa_version, None), ('!paver', pa_version, None),
+        ('!urtspver', pa_version, None),
     )
     for word, handler, prefix_length in words:
         literal(word, 32)

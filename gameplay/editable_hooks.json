@@ -1,5 +1,5 @@
 {
-  "program_sha256": "a3c0937edfddfc3f1cc0f9f23305718e145a41422f4bd3b3cfb9275fcc779f70",
+  "program_sha256": "b52b12c438df41b89658c4d5de87196f0eac0284c32d40af1da37c30965076d1",
   "hooks": [
     {
       "name": "server_tick_rate_register",

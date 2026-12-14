@@ -39,7 +39,7 @@ Enter these in chat. Brackets indicate optional arguments. Administrative action
 | `!spree [player]` | | Shows the recorded win or loss streak. |
 | `!teams [now / all]` | | Shows current-round impact or historical skill by team. `sv_teamsDefault` selects the default. |
 | `!advise [all]` | `!paadvise` | Shows team balance advice, with `all` using historical ratings. |
-| `!paversion` | `!paver` | Shows the built-in team-command version. |
+| `!urtspver` | | Shows the URTServerPlus team-command build. This name is available in builds from `main`. |
 
 ### Team damage and forgiveness
 
