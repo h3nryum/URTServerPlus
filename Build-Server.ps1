@@ -6,6 +6,10 @@ param(
     [string]$Python = 'python'
 )
 $ErrorActionPreference = 'Stop'
+if ($PSBoundParameters.Count -eq 0) {
+    & (Join-Path $PSScriptRoot "Build-Windows.ps1")
+    return
+}
 $output = [IO.Path]::GetFullPath($OutputDirectory)
 if (Test-Path -LiteralPath $output) { throw 'Choose a new server output directory.' }
 & (Join-Path $PSScriptRoot 'Build-Engine.ps1') -OutputDirectory $output -MSBuild $MSBuild -PlatformToolset $PlatformToolset -WindowsSdk $WindowsSdk

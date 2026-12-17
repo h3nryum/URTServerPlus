@@ -4,3 +4,8 @@
 *.h text eol=lf
 *.py text eol=lf
 *.exe binary
+
+*.sh text eol=lf
+*.cmd text eol=crlf
+*.ico binary
+*.png binary

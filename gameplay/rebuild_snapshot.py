@@ -45,7 +45,8 @@ def main():
     if args.native:
         qvm = assemble_native(args.tools, entries, layout, data, args.baseline)
         with ZipFile(args.output, 'x', ZIP_DEFLATED) as package:
-            package.writestr('vm/qagame.qvm', qvm)
+            from zipfile import ZipInfo
+        package.writestr(ZipInfo('vm/qagame.qvm'), qvm, compress_type=ZIP_DEFLATED)
         return
     if args.baseline:
         Path('editable_hooks.h').write_text(
@@ -107,7 +108,8 @@ def main():
     qvm = struct.pack('<8I', *header) + runtime[32:h[4]] + initialized
     assert decode(qvm)[1] == instructions
     with ZipFile(args.output, 'x', ZIP_DEFLATED) as package:
-        package.writestr('vm/qagame.qvm', qvm)
+        from zipfile import ZipInfo
+        package.writestr(ZipInfo('vm/qagame.qvm'), qvm, compress_type=ZIP_DEFLATED)
     print(f'Server build: {len(instructions)} compiled operations, {len(data)} initialized gameplay bytes')
 
 

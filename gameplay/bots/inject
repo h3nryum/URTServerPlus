@@ -1,0 +1,36 @@
+/* Override only a walking command when no enemy is selected. */
+static int BD_Recover(int bs,int result) {
+    typedef int (*ReadFn)(const char *);
+    ReadFn readcv=(ReadFn)-7;
+    int slot=BD_I(bs,8),phase,walk;
+    int *s;
+    char key[16];
+    if(!result || slot<0 || slot>=64) return 0;
+    KEY
+    s=(int *)(37000000+slot*64);
+    walk=!BD_I(37004096+slot*16,0) && readcv(key)>0 && BD_I(bs,6540)<0 && BD_I(result,16)==2 && !BD_I(result,0);
+    phase=BD_Step(s,(int)(*(float *)35728236*1000.0f),BD_I(bs,4948),
+        (int)BD_F(bs,4908),(int)BD_F(bs,4912),(int)BD_F(bs,4916),walk,(int)*(signed char *)((bs+509)&DATA_MASK),(int)*(signed char *)((bs+510)&DATA_MASK));
+    /* Drop the spot next update if routing failed. */
+    if(s[14]==1 && BD_I(result,0)) s[15]=1;
+    if(!phase) return 0;
+    return phase;
+}
+/* Apply after normal input generation. Keep view, buttons and vertical input. */
+static int BD_Active(int bs) {
+    int slot=BD_I(bs,8),t,*s;
+    if(slot<0 || slot>=64 || BD_I(bs,6540)>=0) return 0;
+    s=(int *)(37000000+slot*64);
+    t=(int)(*(float *)35728236*1000.0f);
+    if(t<s[0] || t-s[0]>150 || t>=s[6] || s[2]!=BD_I(bs,4948)) return 0;
+    if(s[13] && t-s[9]>=450) return 2*s[7];
+    return s[7];
+}
+static void BD_Final(int bs) {
+    int phase=BD_Active(bs);
+    signed char *cmd=(signed char *)((bs+488)&DATA_MASK);
+    if(!phase) return;
+    if(phase==2 || phase==-2) {cmd[21]=0;cmd[22]=phase>0?127:-127;return;}
+    cmd[21]=-127;
+    cmd[22]=phase*90;
+}

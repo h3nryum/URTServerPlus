@@ -1,0 +1,271 @@
+<!doctype html><html lang="en"><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Plus · Movement Atlas</title>
+<style>
+*{box-sizing:border-box}body{background:#101512;color:#e2ebe4;font:14px system-ui;margin:0}main{max-width:1550px;padding:24px 3vw;margin:auto}
+header,nav,.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}header{justify-content:space-between}h1{margin:4px 0;font-size:29px}small,summary{color:#a6e897;letter-spacing:1.4px;font:600 12px monospace}p{color:#b5c4bb;line-height:1.5}button,input,select,.btn{font:inherit;border:1px solid #46564b;padding:8px 11px;background:#1a2720;color:inherit;border-radius:7px;max-width:100%}button,.btn,label,select,summary{cursor:pointer}button:hover,.btn:hover{background:#314b38}button:disabled{opacity:.42}input[type=checkbox]{accent-color:#94db75;vertical-align:middle}nav{margin:16px 0}#layers{padding:10px;background:#19221d;border-radius:10px;margin-bottom:12px}#layers label{white-space:nowrap}section{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px}
+#wrap,aside{position:relative;border:1px solid #36483c;background:#151f1a;border-radius:12px;overflow:hidden}canvas{display:block;width:100%;height:clamp(450px,66vh,900px);touch-action:none;cursor:crosshair}aside{padding:16px;overflow:auto;max-height:clamp(450px,66vh,900px)}#tip{position:absolute;display:none;pointer-events:none;background:#090f0bea;color:#f1fff2;border:1px solid #93ca8b;padding:8px;border-radius:7px;font:13px monospace;max-width:96%;white-space:pre-line}h2{font-size:20px;margin:10px 0}hr{border:0;border-top:1px solid #39483e;margin:15px 0}#data button,.row button{font:13px monospace;padding:6px;margin:2px}#readout{display:block;border:0;background:#0e1610;color:#caf1bd;width:100%;font:13px monospace;padding:10px;resize:vertical;margin:10px 0}#status{font:13px monospace;color:#b5d3bf;margin-top:10px}#search{width:138px}#copy{background:#a0df84;color:#11200d;font-weight:600}#stats{font-size:13px;margin:0}#z{width:85px}@media(max-width:850px){section{grid-template-columns:1fr}canvas{height:55vh;min-height:320px}aside{max-height:none}main{padding:14px}}
+</style>
+<main><nav style="margin:0 0 20px;padding:13px;background:#1c2b21;border-radius:10px"><select id="maps" aria-label="Map"></select><label><input type=checkbox id=follow checked> Follow server</label><label><input type=checkbox id=auto checked> Auto refresh</label><label><input type=checkbox id=session> This session only</label><button id=rescan>Refresh list</button><span id=live role=status style="color:#a8e793">Offline snapshot</span></nav><header><div><small>URTSERVERPLUS / NAVIGATION ATLAS</small><h1 id=name></h1><p id=stats></p></div><label class=btn>Open movement cache<input type=file id=file hidden accept=".json"></label></header>
+<nav><button id=all>Whole map</button><button id=fit>Fit movement</button><select id=port aria-label="Choose portal"><option value="">Find portal</option></select>
+<form id=lookup><input id=search aria-label="AAS or portal ID" placeholder="A4548 or P1"><button>Go</button></form>
+<label>Height <input type=number id=z placeholder="All" title="Filter areas by their vertical bounds"></label><button id=clear>Clear height</button></nav>
+<nav><b>Session</b><select id=team aria-label="Team"><option value="">Both teams</option><option value="2">Blue</option><option value="1">Red</option></select><select id=bot aria-label="Bot"><option value="">All slots</option></select><label><input type=checkbox id=colors> Color by bot</label><span id=legend></span></nav>
+<nav id="routeBar"><b>Route previews</b><select id="direction"><option value="West">Blue → Red</option><option value="East">Red → Blue</option></select><span><span id=winner></span></span></nav><div class=row id=layers></div>
+<section><div id=wrap><canvas id=plot></canvas><div id=tip></div></div>
+<aside><small id=mode>HOVER INSPECTOR</small><div id=data></div><textarea id=readout rows=4 readonly aria-label="Location reference"></textarea><div class=row><button id=copy>Copy reference</button><button id=unlock>Unpin</button></div><hr><small>QUICK LOCATIONS</small><div class=row id=shortcuts></div><p id=help></p></aside></section>
+<div id=status></div>
+<p>Original and smoothed headings show the last sampled correction per bot. Gold shows up to 60 seconds of human movement and the last facing. Blue dots show sampled bot ground positions. The white ring marks the last sample. Select a map to stop following. Load any numbered cache to switch maps and pause updates. Hover to inspect. Click to pin, then choose a stacked area or an outgoing link. Drag to pan, scroll to zoom and press Esc to unpin. P marks a cluster portal. A marks a navigation area. The two number systems are separate.</p>
+<details><summary>READING THE MAP</summary><p>Casa preview lines use directed AAS connections, geometric distance and raw travel costs via the R12 anchors. Actual botlib paths may differ. Outlines are top-down projections of AAS cells. Height filters the vertical bounds, so sloped areas can still overlap. A portal connects two clusters. Its two local area numbers are relative to those clusters. Link numbers are AAS reachability indices. Cost is the raw AAS travel time. Dashed lines connect area centers for reference. Ground points are occupied cells, not a guarantee of safety. Movement counts use 32 × 32 × 24 unit cells. Stalls mark recovery starts. An abort can include a change of intent.</p></details></main>
+<script>
+const initial=__MAP__;
+const by=id=>document.getElementById(id);
+let manualPending=null;
+let model,render,requested=initial.key,snapshot=null,lastActive=null,manual=false;
+const listing=new Map([[initial.key,initial]]);
+function choices(){
+ let select=by('maps');select.replaceChildren();
+ for(let m of [...listing.values()].sort((a,b)=>a.name.localeCompare(b.name))){
+   select.add(new Option(m.name+' · '+m.key,m.key))
+ }
+ select.value=String(requested)
+}
+function script(name,failed){
+ const t=document.createElement('script');
+ t.src='movement-maps/'+name+'.js?v='+Date.now();
+ t.onload=()=>t.remove();t.onerror=()=>{t.remove();if(failed)failed()};
+ document.head.append(t)
+}
+const tint=i=>'hsl('+((i*137+203)%360)+' 94% 72%)';
+for(let id of ['team','bot','colors'])by(id).onchange=display;
+function display(){
+ if(!snapshot||snapshot.key!==model.key||manual)return;
+ let live=Date.now()-snapshot.time<20000&&!snapshot.ended;
+ let note=snapshot.ended?'Final':live?'Live':'Last update';
+ by('live').textContent=note+' · '+new Date(snapshot.time).toLocaleTimeString();
+ let bots=snapshot.bots||[],team=by('team').value,choice=by('bot').value;
+ bots=bots.filter(b=>!team||b.team===+team);
+ const humanSlots=(snapshot.humans||[]).filter(b=>!team||b.team===+team).map(b=>b.slot);
+ const slots=[...new Set([...bots.map(b=>b.slot),...humanSlots])].sort((a,b)=>a-b);
+ by('bot').options.length=1;
+ for(let slot of slots)by('bot').add(new Option((humanSlots.includes(slot)?'Player ':'Bot ')+slot,slot));
+ if(!slots.includes(+choice))choice='';
+ by('bot').value=choice;by('legend').replaceChildren();
+ if(choice||team||by('colors').checked){
+   bots=bots.filter(b=>!choice||b.slot===+choice);
+   for(let b of bots){let l=document.createElement('span');l.style.color=tint(b.slot);l.textContent=' ● '+b.slot+(['',' Red',' Blue'][b.team]||'');by('legend').append(l)}
+   render(bots.flatMap(b=>b.points.map(r=>[...r,b.slot])),'Filtered session',null);return
+ }
+ render(by('session').checked?snapshot.session:snapshot.points,by('session').checked?'Session':'All runs',snapshot.last)
+}
+function openModel(m){
+ by('bot').options.length=1;by('bot').value='';by('legend').replaceChildren();
+ model=m;manual=false;snapshot=null;by('file').value='';
+ render=initMap(m);
+ by('live').textContent='Saved map';
+ if(manualPending&&manualPending.key===m.key){showImported(manualPending);return}
+ if(by('auto').checked)script(String(m.key))
+}
+function showImported(item){
+ manualPending=null;manual=true;snapshot=null;by('legend').replaceChildren();by('colors').checked=false;by('team').value=by('bot').value='';
+ by('auto').checked=by('follow').checked=by('session').checked=false;
+ render(item.points,'Loaded cache',null);by('live').textContent='Manual cache · auto refresh paused';
+}
+function selectMap(key,force=false){
+ if(!Number.isInteger(key))return;
+ requested=key;by('maps').value=String(key);
+ if(!force&&model.key===key)return;
+ by('live').textContent='Loading map…';
+ script('map_'+key,()=>{if(requested!==key)return;if(key===initial.key)openModel(initial);else if(manualPending&&manualPending.key===key)openModel({key,name:'Cache '+key,areas:[],portals:[null],points:[]});else by('live').textContent='Waiting for map data'})
+}
+function plusCatalog(list){
+ for(const m of list)if(Number.isInteger(m.key))listing.set(m.key,m);
+ choices();
+ const info=listing.get(model.key);
+ if(!manual&&info&&info.areas>0&&!model.areas.length&&requested===model.key)selectMap(model.key,true);
+}
+function plusMap(m){if(m.key===requested)openModel(m)}
+function plusActive(m){
+ lastActive=m;
+ if(!Number.isInteger(m.key)||!by('follow').checked||Date.now()-m.time>30000||m.ended)return;
+ if(!listing.has(m.key)){listing.set(m.key,m);choices();script('catalog')}
+ if(model.key!==m.key)selectMap(m.key)
+}
+function plusSnapshot(m){
+ if(!by('auto').checked||manual||m.key!==model.key||m.key!==requested)return;
+ if(snapshot&&snapshot.time>m.time)return;
+ snapshot=m;display()
+}
+function poll(){
+ if(!by('auto').checked)return;
+ script('active');script(String(model.key))
+}
+by('maps').onchange=e=>{manualPending=null;by('follow').checked=false;manual=false;by('auto').checked=true;selectMap(Number(e.target.value),true)};
+by('follow').onchange=()=>{if(by('follow').checked){by('auto').checked=true;manual=false;poll()}};
+by('auto').onchange=()=>{if(by('auto').checked){manual=false;poll()}else{by('follow').checked=false;by('live').textContent='Paused'}};
+by('session').onchange=()=>{if(snapshot&&!manual)display();else{by('session').checked=false;by('live').textContent='Session data needs the local launcher'}};
+by('rescan').onclick=()=>{script('catalog',()=>by('live').textContent='Run Scan-Maps.cmd to add maps');poll()};
+function initMap(M){
+ for(const id of ['layers','shortcuts'])by(id).replaceChildren();
+ by('port').options.length=1;by('routeBar').style.display='';by('z').value='';by('tip').style.display='none';by('status').textContent='';
+ let latest=null,fitNext=!M.areas.length;
+const $=id=>document.getElementById(id),C=$('plot'),g=C.getContext('2d'),A=M.areas,P=M.portals;
+const names=['','invalid','walk','crouch','barrier jump','jump','ladder','drop','swim','water jump','teleport','elevator','rocket jump','BFG jump','grapple','double jump','ramp jump','strafe jump','jump pad','platform'];
+let cx=0,cy=0,s=1,w,h,sel=null,pin=false,drag=null,pts=[],labels=[],stack=[],mouse=null,frame=0;
+const opts={player18:['Player trails','#ffcc63',1],native17:['Original heading','#caa3ff',0],smooth17:['Smoothed heading','#8bff96',0],ground:['Ground areas','#b6cbbf',1],other:['Other areas','#9da9b3',0],cluster:['Cluster colors','#9cd894',1],portal:['Portals','#ffce6e',1],pn:['Portal IDs','#ffce6e',1],an:['Area IDs','#c0dacc',0],links:['Selected links','#dbb5ff',1],floor:['Ground samples','#6eb9ff',1],stall:['Stalls','#ff8868',1],exit:['Exits','#9aee86',1],abort:['Aborts','#f7c456',1]};
+if(M.paths){
+ Object.assign(opts,{best:['Best route','#bdff56',1],raw:['Raw best trace','#ffad65',0],p1:[M.generic?'Alt A':'P1 north','#6beded',0],p26:[M.generic?'Alt B':'P26 south','#eeabff',0],direct:['Direct','#faf8d2',0]});
+ $('direction').onchange=refresh;
+}else $('routeBar').style.display='none';
+for(const [id,[name,col,on]] of Object.entries(opts)){const l=document.createElement('label');l.style.color=col;l.innerHTML='<input type=checkbox id="'+id+'" '+(on?'checked':'')+'>'+name;$('layers').append(l);$(id).onchange=refresh}
+$('name').textContent=M.name+' · '+(P.length-1)+' portals / '+A.length.toLocaleString()+' areas';
+$('help').textContent='Open '+M.key+'.json from movement-cache to replace the embedded observations.';
+for(let i=1;i<P.length;i++)$('port').add(new Option('P'+i+' · A'+P[i][0],i));
+function pointRows(rows,title){
+ const next=rows.map(([x,y,z,k,n,slot])=>{if(!['floor','stall','exit','abort'].includes(k)||![x,y,z,n].every(Number.isFinite))throw Error();return [x*32+16,y*32+16,z*24+12,k,n,slot]});
+ pts=next.sort((a,b)=>Number(b[3]=='floor')-Number(a[3]=='floor')||b[4]-a[4]);
+ $('stats').textContent=title+'  /  '+['floor','stall','exit','abort'].map(k=>opts[k][0]+' '+pts.reduce((v,r)=>v+(r[3]==k?r[4]:0),0)).join('   ·   ')}
+const X=x=>(x-cx)*s+w/2,Y=y=>(cy-y)*s+h/2;
+function visible(a){let z=$('z').value;return (z===''||(+z>=a.b[2]&&+z<=a.b[5]))&&((a.p&&$('portal').checked)||(a.flags&1?$('ground').checked:$('other').checked))}
+function resize(){w=C.clientWidth;h=C.clientHeight;let r=devicePixelRatio||1;C.width=w*r;C.height=h*r;g.scale(r,r);refresh()}
+function refresh(){if(!frame)frame=requestAnimationFrame(()=>{frame=0;draw()})}
+function fit(points){if(!points.length){cx=cy=0;s=.12;refresh();return}let l=Infinity,b=Infinity,r=-Infinity,t=-Infinity;for(let [x,y] of points){l=Math.min(x,l);r=Math.max(x,r);b=Math.min(y,b);t=Math.max(y,t)}cx=(l+r)/2;cy=(t+b)/2;s=Math.min((w-65)/(r-l+120),(h-65)/(t-b+120));refresh()}
+function path(a,fill,edge,width){g.beginPath();a.poly.forEach(([x,y],i)=>i?g.lineTo(X(x),Y(y)):g.moveTo(X(x),Y(y)));g.closePath();g.fillStyle=fill;g.fill();g.strokeStyle=edge;g.lineWidth=width;g.stroke()}
+// Simplify only the measured westbound crossing inside the common
+// projected corridor of 1657, 1788, 1858 and 1859. Preserve raw samples.
+function smoothPath(path){
+ if(M.key!==-385523861||$('direction').value!=='West')return path;
+ const inside=([x,y,z])=>x>=3659&&x<=3873&&y>=-1750&&y<=-1695&&z>=-5&&z<=32;
+ let i=path.findIndex(p=>inside(p)&&p[0]>=3807);
+ if(i<0)return path;
+ for(let j=i+1;j<path.length&&j<=i+10;j++){
+   let [x,y,z]=path[j];if(x>3873||x<3659||y< -1840||y> -1680||z< -5||z>32)return path;
+   if(x<=3690&&inside(path[j]))return path.slice(0,i+1).concat(path.slice(j));
+ }
+ return path
+}
+function draw(){
+ g.clearRect(0,0,w,h);labels=[];
+ const shown=A.filter(a=>visible(a)&&X(a.b[3])>=0&&X(a.b[0])<=w&&Y(a.b[4])>=0&&Y(a.b[1])<=h);
+ for(let a of shown){let color=$('cluster').checked?'hsl('+((a.c*107+90)%360)+' 21% 22%)':'#293b31';path(a,a.flags&1?color:'#49586e55','#708d7d88',.65)}
+ if($('portal').checked)for(let a of shown)if(a.p)path(a,'#fbc7655a','#ffd684',1.6);
+ if(M.paths)for(const key of ['direct','p1','p26']){
+    if(!$(key).checked)continue;
+    const ids=M.paths[key+$('direction').value],color=opts[key][1];
+    g.beginPath();let last=null;
+    for(let id of ids){let a=A[id-1];if(!visible(a)){last=null;continue}
+      let x=X(a.b[6]),y=Y(a.b[7]);if(last)g.lineTo(x,y);else g.moveTo(x,y);last=a}
+    g.strokeStyle='#0b1517';g.lineWidth=5;g.stroke();g.strokeStyle=color;g.lineWidth=2.6;g.stroke();
+    for(let i=3;i<ids.length;i+=9){
+      let a=A[ids[i]-1],b=A[ids[i-2]-1];if(!visible(a)||!visible(b))continue;
+      let x=X(a.b[6]),y=Y(a.b[7]),ang=Math.atan2(b.b[7]-a.b[7],a.b[6]-b.b[6]);
+      g.beginPath();g.moveTo(x+6*Math.cos(ang),y+6*Math.sin(ang));
+      for(let v of [ang+2.45,ang-2.45])g.lineTo(x+7*Math.cos(v),y+7*Math.sin(v));
+      g.closePath();g.fillStyle=color;g.fill()
+    }
+ }
+ if(M.paths){
+   let b=(snapshot?.best||M.best)?.[$('direction').value];
+   $('winner').textContent=b? (b.lane?(M.generic?(b.lane===1?'Alt A':'Alt B'):'P'+b.lane):'Native')+' · best observed '+(b.ms/1000).toFixed(2)+' s · '+b.completed+'/'+b.attempts+' completed · score '+(b.score/1000).toFixed(2)+' s · next launch'+(b&&smoothPath(b.path)!==b.path?' · P12 simplified':''):'Learning · needs 3 completed crossings on each of 2 lanes';
+   for(let layer of ['raw','best'])if(b&&$(layer).checked){
+     g.beginPath();let pen=false;
+     for(let [x,y,z] of (layer==='raw'?b.path:smoothPath(b.path))){
+       if($('z').value!==''&&Math.abs(z-Number($('z').value))>12){pen=false;continue}
+       if(pen)g.lineTo(X(x),Y(y));else g.moveTo(X(x),Y(y));pen=true
+     }
+     g.strokeStyle='#102217';g.lineWidth=7;g.stroke();g.strokeStyle=opts[layer][1];g.lineWidth=layer==='raw'?2:3.5;g.stroke()
+   }
+ }
+ for(let [slot,team,x,y,z,nx,ny,sx,sy] of snapshot?.steering||[]){
+   if(($('bot').value!==''&&+$('bot').value!==slot)||($('team').value!==''&&+$('team').value!==team)||($('z').value!==''&&Math.abs(z-Number($('z').value))>12))continue;
+   for(let [id,u,v] of [['native17',nx,ny],['smooth17',sx,sy]])if($(id).checked){
+     g.beginPath();g.moveTo(X(x),Y(y));g.lineTo(X(u),Y(v));g.lineWidth=3;g.strokeStyle=opts[id][1];g.stroke();
+     g.beginPath();g.arc(X(u),Y(v),4,0,7);g.fillStyle=opts[id][1];g.fill()
+   }
+ }
+ if($('player18').checked)for(let b of snapshot?.humans||[]){
+   if(($('bot').value!==''&&+$('bot').value!==b.slot)||($('team').value!==''&&+$('team').value!==b.team))continue;
+   let prev=null;g.beginPath();
+   for(let q of b.track){
+    let [t,life,x,y,z]=q;
+    if($('z').value!==''&&Math.abs(z-Number($('z').value))>16){prev=null;continue}
+    if(!prev||prev[1]!==life||t-prev[0]>350||Math.hypot(x-prev[2],y-prev[3])>150)g.moveTo(X(x),Y(y));else g.lineTo(X(x),Y(y));prev=q;
+   }
+   g.strokeStyle='#ffca64';g.lineWidth=2.2;g.stroke();
+   if(prev){let [t,life,x,y,z,yaw]=prev,a=yaw*Math.PI/180;g.beginPath();g.arc(X(x),Y(y),5,0,7);g.fillStyle='#ffca64';g.fill();g.beginPath();g.moveTo(X(x),Y(y));g.lineTo(X(x)+17*Math.cos(a),Y(y)-17*Math.sin(a));g.stroke();g.fillText('P'+b.slot,X(x)+9,Y(y)-10)}
+ }
+ if(sel&&visible(sel)){path(sel,'#adf88955','#d3ffbe',2);if($('links').checked){g.setLineDash([4,4]);g.strokeStyle='#d4a8ff';for(let [,i] of sel.links){let t=A[i-1];if(!t)continue;g.beginPath();g.moveTo(X(sel.b[6]),Y(sel.b[7]));g.lineTo(X(t.b[6]),Y(t.b[7]));g.stroke()}g.setLineDash([])}}
+ for(let [x,y,z,k,n,slot] of pts){if(!$(k).checked||($('z').value!==''&&Math.abs(z-Number($('z').value))>12))continue;g.fillStyle=k==="floor"&&slot!=null?tint(slot):opts[k][1];g.beginPath();g.arc(X(x),Y(y),k=='floor'?2:3+Math.min(9,Math.sqrt(n)*1.75),0,7);g.fill()}
+ if(latest&&$('floor').checked&&($('z').value===''||Math.abs(latest[4]-Number($('z').value))<=12)){
+  let x=X(latest[2]),y=Y(latest[3]);g.beginPath();g.arc(x,y,7,0,7);g.fillStyle='#1395ff';g.fill();g.strokeStyle='#e4f7ff';g.lineWidth=2;g.stroke()
+ }
+ g.font='11px monospace';g.textAlign='center';g.textBaseline='middle';
+ if($('an').checked)for(let a of shown)if(s*(a.b[3]-a.b[0])>33&&s*(a.b[4]-a.b[1])>14){g.fillStyle='#f0fff0';g.fillText('A'+a.id,X(a.b[6]),Y(a.b[7]))}
+ if($('portal').checked&&$('pn').checked)for(let a of shown)if(a.p){
+ let x=X(a.b[6]),y=Y(a.b[7]);if(x<0||x>w||y<0||y>h)continue;
+ let yy=y;for(let j=0;j<16&&labels.some(([u,v])=>Math.abs(u-x)<32&&Math.abs(v-yy)<17);j++)yy=y+(j%2?1:-1)*(1+(j>>1))*18;
+ if(yy<8||yy>h-8)yy=y;
+ g.strokeStyle='#ffe1a4';g.beginPath();g.moveTo(x,y);g.lineTo(x,yy);g.stroke();g.fillStyle='#ffda88';g.fillRect(x-15,yy-8,30,16);g.fillStyle='#182019';g.fillText('P'+a.p,x,yy);labels.push([x,yy,a])}
+}
+function inside(a,x,y){let b=a.b;if(x<b[0]-.02||x>b[3]+.02||y<b[1]-.02||y>b[4]+.02)return false;return a.poly.every(([u,v],i)=>{let [j,k]=a.poly[(i+1)%a.poly.length];return (j-u)*(y-v)-(k-v)*(x-u)>=-.02})}
+function describe(a){return (a.p?'Portal '+a.p:'No portal')+' · AAS '+a.id}
+function inspect(a,list=[]){
+ sel=a;stack=list;$('mode').textContent=pin?'PINNED LOCATION':'HOVER INSPECTOR';
+ $('copy').disabled=!a;$('unlock').disabled=!pin;
+ if(!a){$('data').innerHTML='<h2>Explore the map</h2><p>Hover over a shaded area or a gold portal label. Click to keep its details visible.</p>';$('readout').value='';refresh();return}
+ const b=a.b,pt=P[a.p],cl=a.p?'Clusters '+pt[1]+' ↔ '+pt[2]:'Cluster '+a.c;
+ const coords=b.slice(6).map(Math.round).join(', ');
+ $('readout').value=M.name+' | '+describe(a)+' | '+cl+' | center XYZ '+coords+' | Z '+b[2]+' to '+b[5];
+ let detail='<h2>'+describe(a)+'</h2>'+cl+(a.p?'<p>Front local A'+pt[3]+' · Back local A'+pt[4]+'</p>':'')+
+ '<p>Center '+coords+'<br>X '+b[0]+' to '+b[3]+'<br>Y '+b[1]+' to '+b[4]+'<br>Z '+b[2]+' to '+b[5]+'</p>'+
+ '<p>'+['Grounded','Ladder','Liquid','Disabled','Bridge'].filter((q,i)=>a.flags&(1<<i)).join(' · ')+'<br>Presence '+([a.pose&2?'standing':'',a.pose&4?'crouched':''].filter(Boolean).join(', ')||'none')+'</p>';
+ if(list.length>1)detail+='<small>STACKED AREAS</small><p>'+list.map(t=>'<button data-stack="'+t.id+'">A'+t.id+' · Z '+Math.round(t.b[2])+'</button>').join('')+'</p>';
+ detail+='<small>OUTGOING LINKS / '+a.links.length+'</small><p>'+a.links.map(([id,to,k,t])=>'<button data-go="'+to+'">#'+id+' → A'+to+' · '+(names[k]||k)+' · '+t+'</button>').join('')+'</p>';
+ $('data').innerHTML=detail;refresh()
+}
+function hover(x,y,lock=false){
+ let xx=cx+(x-w/2)/s,yy=cy-(y-h/2)/s;
+ const tag=labels.find(([u,v])=>Math.abs(u-x)<=15&&Math.abs(v-y)<=8);
+ let list=A.filter(a=>visible(a)&&inside(a,xx,yy)).sort((a,b)=>Number(!!b.p)-Number(!!a.p)||b.b[2]-a.b[2]);
+ if(tag)list=[tag[2],...list.filter(a=>a!=tag[2])];
+ const a=list[0];let nearest='',best=13;for(let [u,v,z,k,n] of pts){let d=Math.hypot(X(u)-x,Y(v)-y);if($(k).checked&&d<best&&($('z').value===''||Math.abs(z-Number($('z').value))<=12)){best=d;nearest=opts[k][0]+' × '+n+' · cell Z '+z}}
+ let tip=$('tip');tip.textContent=(a?describe(a)+' · Z '+a.b[2]+' to '+a.b[5]:'Outside visible areas')+(list.length>1?'\n'+list.length+' stacked areas':'')+(nearest?'\n'+nearest:'');
+ tip.style.display='block';tip.style.left=Math.max(2,Math.min(x+14,w-tip.offsetWidth-4))+'px';tip.style.top=Math.max(2,Math.min(y+14,h-tip.offsetHeight-4))+'px';
+ $('status').textContent='X '+Math.round(xx)+'  Y '+Math.round(yy)+'   /   '+(a?describe(a):'No area')+(pin?'   /   Inspector pinned':'');
+ if(lock||!pin){pin=!!(lock&&a);inspect(a,list)}
+}
+function go(id){const a=A[id-1];if(!a){$('status').textContent='ID not found on this map';return}
+ $('z').value='';$(a.flags&1?'ground':'other').checked=true;if(a.p)$('portal').checked=true;
+ pin=true;fit(a.poly);inspect(a);$('tip').style.display='none';$('status').textContent=describe(a);$('port').value=a.p||''}
+$('port').onchange=e=>{if(e.target.value)go(P[+e.target.value][0])};
+$('lookup').onsubmit=e=>{e.preventDefault();let k=$('search').value.trim().toUpperCase();go(k.startsWith('P')?P[Number(k.slice(1))]?.[0]:Number(k.replace(/^A/,'')))};
+$('data').onclick=e=>{let t=e.target.dataset;if(t.go)go(+t.go);if(t.stack){pin=true;inspect(A[t.stack-1],stack)}};
+$('copy').onclick=async()=>{let r=$('readout');r.select();try{await navigator.clipboard.writeText(r.value);$('status').textContent='Reference copied'}catch{$('status').textContent=document.execCommand('copy')?'Reference copied':'Reference selected. Press Ctrl+C to copy.'}};
+$('unlock').onclick=()=>{pin=false;inspect(null);$('tip').style.display='none'};
+onkeydown=e=>{if(e.key==='Escape')$('unlock').click()};
+$('all').onclick=()=>!A.length?fit(pts):fit(A.flatMap(a=>[a.b.slice(0,2),a.b.slice(3,5)]));$('fit').onclick=()=>{if(pts.length)fit(pts);else $('all').click()};
+$('z').oninput=refresh;$('clear').onclick=()=>{$('z').value='';refresh()};
+C.onpointerdown=e=>{drag=[e.offsetX,e.offsetY,cx,cy,false];C.setPointerCapture(e.pointerId)};
+C.onpointermove=e=>{let x=e.offsetX,y=e.offsetY;if(drag){if(Math.hypot(x-drag[0],y-drag[1])>4)drag[4]=true;if(drag[4]){cx=drag[2]-(x-drag[0])/s;cy=drag[3]+(y-drag[1])/s;$('tip').style.display='none';refresh()}return}hover(x,y)};
+C.onpointerup=e=>{if(drag&&!drag[4])hover(e.offsetX,e.offsetY,true);drag=null};C.onlostpointercapture=()=>drag=null;
+C.onpointerleave=()=>$('tip').style.display='none';
+C.onwheel=e=>{e.preventDefault();let a=s;s=Math.max(.008,Math.min(40,s*Math.exp(-.002*e.deltaY)));cx+=(e.offsetX-w/2)*(1/a-1/s);cy-=(e.offsetY-h/2)*(1/a-1/s);$('tip').style.display='none';refresh()};
+$('file').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{
+  const id=f.name.match(/^(-?\d{1,10})(?:\s*\(\d+\))?\.json$/i);
+  const rows=JSON.parse(await f.text()).points;
+  if(!id||!Array.isArray(rows)||rows.length>65536||rows.some(r=>!Array.isArray(r)||r.length!==5||!['floor','stall','exit','abort'].includes(r[3])||![r[0],r[1],r[2],r[4]].every(Number.isFinite)))throw Error();
+  let key=Number(id[1]);manualPending={key,points:rows};
+  by('follow').checked=by('auto').checked=false;
+  if(key===model.key)showImported(manualPending);
+  else{if(!listing.has(key)){listing.set(key,{name:'Cache '+key,key});choices()}selectMap(key,true)}
+ }catch{$('status').textContent='Choose a movement cache named with its numeric map checksum.'}
+ e.target.value=''
+};
+const hot=M.key===-385523861&&A.length>=5410?[1873,719,2785,1639,4796,4548,5410,5326,2212]:P.slice(1,7).map(p=>p[0]);
+for(const id of hot){let b=document.createElement('button');b.textContent=(A[id-1].p?'P'+A[id-1].p+' / ':'')+'A'+id;b.onclick=()=>go(id);$('shortcuts').append(b)}
+pointRows(M.points,'Saved cache');resize();onresize=resize;inspect(null);$('all').click();
+ if(!A.length)$('help').textContent='Points only. No matching navigation geometry available. Scan maps with BSPC installed to build missing navigation.';
+ return (rows,title,last)=>{latest=last;pointRows(rows,title);if(!A.length&&pts.length&&(fitNext||!last||X(last[2])<0||X(last[2])>w||Y(last[3])<0||Y(last[3])>h)){fit(pts);fitNext=false}refresh()}
+}
+choices();openModel(initial);script('catalog');poll();setInterval(poll,5000);setInterval(()=>{if(by('auto').checked)script('catalog')},20000);
+</script></html>

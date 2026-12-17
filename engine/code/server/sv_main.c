@@ -1066,7 +1066,7 @@ void SV_Frame( int msec ) {
 		{
 			// Block indefinitely until something interesting happens
 			// on STDIN.
-			NET_Sleep(-1);
+			NET_Sleep(100);
 		}
 		
 		return;

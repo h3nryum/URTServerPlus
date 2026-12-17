@@ -241,6 +241,11 @@ def serve_once(mailbox: Path, db: sqlite3.Connection, handled: dict[int, bytes],
 def parent_is_alive(pid: int) -> bool:
     if not pid:
         return True
+    if os.name!='nt':
+        try:os.kill(pid,0)
+        except ProcessLookupError:return False
+        except PermissionError:pass
+        return True
     kernel = ctypes.windll.kernel32
     kernel.OpenProcess.restype = ctypes.c_void_p
     handle = kernel.OpenProcess(0x100000, False, pid)

@@ -193,6 +193,8 @@ void Sys_Quit( void )
 Sys_GetProcessorFeatures
 =================
 */
+typedef int cpuFeatures_t;
+extern const char *Sys_Dirname(char *path);
 cpuFeatures_t Sys_GetProcessorFeatures( void )
 {
 	cpuFeatures_t features = 0;
@@ -385,9 +387,9 @@ static void* Sys_TryLibraryLoad(const char* base, const char* gamedir, const cha
 	char* fn;
 
 	// Don't load any DLLs that end with the pk3 extension
-	if (COM_CompareExtension(name, ".pk3"))
+	if (COM_CompareExtension(fname, ".pk3"))
 	{
-		Com_Printf(S_COLOR_RED "Rejecting DLL named \"%s\"\n", name);
+		Com_Printf(S_COLOR_RED "Rejecting DLL named \"%s\"\n", fname);
 		return NULL;
 	}
 

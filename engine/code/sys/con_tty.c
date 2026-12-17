@@ -411,7 +411,7 @@ char *CON_Input( void )
 		int     len;
 		fd_set  fdset;
 		struct timeval timeout;
-		static qboolean stdin_active;
+		static qboolean stdin_active=qtrue;
 
 		if (!com_dedicated || !com_dedicated->value)
 			return NULL;
@@ -428,7 +428,7 @@ char *CON_Input( void )
 			return NULL;
 		}
 
-		len = read (0, text, sizeof(text));
+		len = read (0, text, sizeof(text)-1);
 		if (len == 0)
 		{ // eof!
 			stdin_active = qfalse;
@@ -437,7 +437,7 @@ char *CON_Input( void )
 
 		if (len < 1)
 			return NULL;
-		text[len-1] = 0;    // rip off the /n and terminate
+		text[len] = 0;
 
 		return text;
 	}
@@ -452,10 +452,7 @@ void CON_Print( const char *msg )
 {
 	CON_Hide( );
 
-	if( com_ansiColor && com_ansiColor->integer )
-		Sys_AnsiColorPrint( msg );
-	else
-		fputs( msg, stderr );
+    fputs(msg, stderr);
 
 	CON_Show( );
 }

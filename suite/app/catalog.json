@@ -1,0 +1,3966 @@
+{
+  "g_nextCycleMap": {
+    "help": "Next map selected by the rotation. Check this when the next level surprises you.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "g_arenasFile": {
+    "help": "Arena definition file for map metadata.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "g_botsFile": {
+    "help": "Bot definition file used for character lookup.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "bot_predictobstacles": {
+    "help": "Requests obstacle prediction in bot navigation. Separate from Plus collision probes.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "bot_memorydump": {
+    "help": "Requests a bot library memory report for diagnostics.",
+    "confidence": "source checked",
+    "source": "Game module bot frame and registration code, group_22.c. Memory dump is a one-shot request."
+  },
+  "g_modversion": {
+    "help": "Game module version",
+    "source": "Engine / project knowledge; verify version",
+    "confidence": "inferred"
+  },
+  "auth_status": {
+    "help": "Authentication state reported by the service.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "auth": {
+    "help": "Authentication subsystem value. Treat as private state.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "g_blueTeamList": {
+    "help": "Blue roster information. Use the live roster to verify current slots.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "g_redTeamList": {
+    "help": "Red roster information. Use the live roster to verify current slots.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "g_bombPlantTime": {
+    "help": "Time required to plant the bomb in Bomb mode.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "g_enablePrecip": {
+    "help": "Allows precipitation effects on supported maps.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "g_survivor": {
+    "help": "Survivor mode state or option. Check the active game type first.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "g_antilagvis": {
+    "help": "Visibility diagnostics related to lag compensation. Leave unchanged during normal play.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "g_enableBreath": {
+    "help": "Allows visible breath effects on supported maps.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "g_enableDust": {
+    "help": "Allows surface dust effects.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "g_listEntity": {
+    "help": "Requests an entity listing for map debugging.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "g_podiumDrop": {
+    "help": "Vertical offset for the end-of-match podium.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "g_podiumDist": {
+    "help": "Distance of the podium from the intermission camera.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "g_debugMove": {
+    "help": "Movement debugging output. Can increase log volume.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "g_inactivity": {
+    "help": "Idle player timeout",
+    "source": "https://urbanterror.fandom.com/wiki/Server_CVARs",
+    "confidence": "documented"
+  },
+  "g_forcerespawn": {
+    "help": "Forced respawn delay",
+    "source": "https://urbanterror.fandom.com/wiki/Server_CVARs",
+    "confidence": "documented"
+  },
+  "g_knockback": {
+    "help": "Weapon knockback strength",
+    "source": "Engine / project knowledge; verify version",
+    "confidence": "inferred"
+  },
+  "g_gravity": {
+    "help": "Gravity strength",
+    "source": "https://urbanterror.fandom.com/wiki/CVARS",
+    "confidence": "documented",
+    "type": "number",
+    "min": 0,
+    "max": 1600
+  },
+  "g_speed": {
+    "help": "Player movement speed",
+    "source": "Engine / project knowledge; verify version",
+    "confidence": "inferred"
+  },
+  "g_needpass": {
+    "help": "Server password requirement indicator",
+    "source": "Engine / project knowledge; verify version",
+    "confidence": "inferred"
+  },
+  "g_synchronousClients": {
+    "help": "Runs client movement in sync with server frames for testing. Leave off for normal play.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "sv_mapname": {
+    "help": "Server map name. Use the map command to change levels.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "g_restarted": {
+    "help": "Internal restart state. Use the restart command instead of editing this flag.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "gamedate": {
+    "help": "Build date reported by the game module.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "gamename": {
+    "help": "Game module name used for identification.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "gameid": {
+    "help": "Game identifier supplied by the active module.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "c_animSpeed": {
+    "help": "Character animation timing for debugging.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "c_noPlayerAnims": {
+    "help": "Suppresses player animations during debugging.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "c_debugAnim": {
+    "help": "Selects character animation diagnostics.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "g_c4GiveOnSpawn": {
+    "help": "Grant C4 on spawn",
+    "source": "URTPlus project context; verify against QVM",
+    "confidence": "inferred",
+    "type": "boolean"
+  },
+  "g_c4Enabled": {
+    "help": "Enable custom C4 feature",
+    "source": "URTPlus project context; verify against QVM",
+    "confidence": "inferred",
+    "type": "boolean"
+  },
+  "cm_noCurves": {
+    "help": "Disables curved collision surfaces for testing. Can change movement.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 0 in qcommon/cm_load.c. Cheat-protected setting."
+  },
+  "cm_noAreas": {
+    "help": "Ignores area separation in visibility tests. Can increase rendering work.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 0 in qcommon/cm_load.c. Cheat-protected setting."
+  },
+  "g_absRouteDebug": {
+    "help": "Custom bot route debug output",
+    "source": "URTPlus project context; verify against QVM",
+    "confidence": "inferred",
+    "type": "boolean"
+  },
+  "g_c4RadiusPercent": {
+    "help": "C4 blast radius percentage",
+    "source": "URTPlus project context; verify against QVM",
+    "confidence": "inferred",
+    "type": "number"
+  },
+  "g_c4DamagePercent": {
+    "help": "C4 damage percentage",
+    "source": "URTPlus project context; verify against QVM",
+    "confidence": "inferred",
+    "type": "number"
+  },
+  "g_c4FuseTime": {
+    "help": "C4 fuse duration, apparently milliseconds",
+    "source": "URTPlus project context; verify against QVM",
+    "confidence": "inferred",
+    "type": "number"
+  },
+  "g_doWarmup": {
+    "help": "Controls whether a pre-match warmup is used. See g_warmup for duration. Managed preset: 0.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "g_minGameClients": {
+    "help": "Minimum game population used by match-start logic.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_singlePlayerActive": {
+    "help": "Client only. Tracks whether a single-player menu session is active.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "r_uiFullScreen": {
+    "help": "Client only. Reports whether the menu covers the entire screen.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "bot_interbreedwrite": {
+    "help": "Interbreeding is inactive in this build. Intended output filename for the best item-choice weights. Default is empty. The engine’s save routine has no active writer. Setting a filename produces no trained file.",
+    "confidence": "source checked",
+    "source": "Game module registration, Lift_122288 and Lift_122230. Engine botlib/be_ai_goal.c, BotInterbreedGoalFuzzyLogic and BotSaveGoalFuzzyLogic. Registered value (empty) in server/sv_bot.c. Cheat-protected setting."
+  },
+  "bot_interbreedcycle": {
+    "help": "Interbreeding is inactive in this build. Intended number of completed matches between rounds of selection. Default 20. It is not a timer in seconds. The inactive experiment never advances this counter in ordinary play.",
+    "confidence": "source checked",
+    "source": "Game module registration, Lift_122288 and Lift_122230. Engine botlib/be_ai_goal.c, BotInterbreedGoalFuzzyLogic and BotSaveGoalFuzzyLogic. Registered value 20 in server/sv_bot.c. Cheat-protected setting."
+  },
+  "bot_interbreedbots": {
+    "help": "Interbreeding is inactive in this build. Intended population size for the experiment. Default 10. It does not control the match roster. Set the number of players under Overview → Bots.",
+    "confidence": "source checked",
+    "source": "Game module registration, Lift_122288 and Lift_122230. Engine botlib/be_ai_goal.c, BotInterbreedGoalFuzzyLogic and BotSaveGoalFuzzyLogic. Registered value 10 in server/sv_bot.c. Cheat-protected setting."
+  },
+  "bot_interbreedchar": {
+    "help": "Interbreeding is inactive in this build. Character template for an experimental population of bots. Default is empty. The character check returns without starting a run, so entering Plus does not train or spawn bots.",
+    "confidence": "source checked",
+    "source": "Game module registration, Lift_122288 and Lift_122230. Engine botlib/be_ai_goal.c, BotInterbreedGoalFuzzyLogic and BotSaveGoalFuzzyLogic. Registered value (empty) in server/sv_bot.c. Cheat-protected setting."
+  },
+  "bot_minplayers": {
+    "help": "Automatic roster minimum for a match or team. Managed CTF sets this to 0 and adds bots explicitly. Use Overview → Bots for 4, 8, 16 or 32. Engine registration: 0.",
+    "source": "Engine server/sv_bot.c. Support for a corresponding game mechanic depends on the loaded module. Registered value 0 in server/sv_bot.c.",
+    "confidence": "source checked"
+  },
+  "bot_challenge": {
+    "help": "Challenge-mode bot behavior. Use skill settings for ordinary matches. Engine registration: 0.",
+    "confidence": "source checked",
+    "source": "Engine server/sv_bot.c. Support for a corresponding game mechanic depends on the loaded module. Registered value 0 in server/sv_bot.c."
+  },
+  "bot_rocketjump": {
+    "help": "Allows compatible bots to consider rocket jumps. Unrelated to Plus strafe jumps. Engine registration: 1.",
+    "confidence": "source checked",
+    "source": "Engine server/sv_bot.c. Support for a corresponding game mechanic depends on the loaded module. Registered value 1 in server/sv_bot.c."
+  },
+  "bot_grapple": {
+    "help": "Allows grapple travel where the game and map support it. Engine registration: 0.",
+    "confidence": "source checked",
+    "source": "Engine server/sv_bot.c. Support for a corresponding game mechanic depends on the loaded module. Registered value 0 in server/sv_bot.c."
+  },
+  "bot_report": {
+    "help": "Requests the built-in CTF bot status report. Separate from the manager’s post-match summary. Engine registration: 0.",
+    "confidence": "source checked",
+    "source": "Engine server/sv_bot.c. Support for a corresponding game mechanic depends on the loaded module. Registered value 0 in server/sv_bot.c. Cheat-protected setting."
+  },
+  "bot_pause": {
+    "help": "Pauses the bot decision loop where implemented. Does not pause human players. Engine registration: 0.",
+    "confidence": "source checked",
+    "source": "Engine server/sv_bot.c. Support for a corresponding game mechanic depends on the loaded module. Registered value 0 in server/sv_bot.c. Cheat-protected setting."
+  },
+  "bot_nochat": {
+    "help": "Suppresses standard bot chat. Plus chat and radio have separate switches. Engine registration: 0.",
+    "confidence": "source checked",
+    "source": "Engine server/sv_bot.c. Support for a corresponding game mechanic depends on the loaded module. Registered value 0 in server/sv_bot.c."
+  },
+  "bot_fastchat": {
+    "help": "Reduces simulated chat typing delay. Engine registration: 0.",
+    "confidence": "source checked",
+    "source": "Engine server/sv_bot.c. Support for a corresponding game mechanic depends on the loaded module. Registered value 0 in server/sv_bot.c."
+  },
+  "bot_testclusters": {
+    "help": "Debugs navigation cluster boundaries. Engine registration: 0.",
+    "confidence": "source checked",
+    "source": "Engine server/sv_bot.c. Support for a corresponding game mechanic depends on the loaded module. Registered value 0 in server/sv_bot.c. Cheat-protected setting."
+  },
+  "bot_testsolid": {
+    "help": "Tests solid world geometry for navigation errors. Engine registration: 0.",
+    "confidence": "source checked",
+    "source": "Engine server/sv_bot.c. Support for a corresponding game mechanic depends on the loaded module. Registered value 0 in server/sv_bot.c. Cheat-protected setting."
+  },
+  "bot_testrchat": {
+    "help": "Exercises reply chat templates. Engine registration: 0.",
+    "confidence": "source checked",
+    "source": "Engine server/sv_bot.c. Support for a corresponding game mechanic depends on the loaded module. Registered value 0 in server/sv_bot.c."
+  },
+  "bot_testichat": {
+    "help": "Exercises initial chat templates. Engine registration: 0.",
+    "confidence": "source checked",
+    "source": "Engine server/sv_bot.c. Support for a corresponding game mechanic depends on the loaded module. Registered value 0 in server/sv_bot.c."
+  },
+  "bot_reloadcharacters": {
+    "help": "Requests a fresh character definition instead of a cached copy. Engine registration: 0.",
+    "confidence": "source checked",
+    "source": "Engine server/sv_bot.c. Support for a corresponding game mechanic depends on the loaded module. Registered value 0 in server/sv_bot.c."
+  },
+  "bot_thinktime": {
+    "help": "Bot decision interval in milliseconds. Default 100. The game resets values above 200 to 200. Lower intervals can increase CPU use. Separate from server tick rate.",
+    "confidence": "source checked",
+    "source": "Game module bot frame and registration code, group_22.c. Engine server/sv_bot.c. Support for a corresponding game mechanic depends on the loaded module. Registered value 100 in server/sv_bot.c. Cheat-protected setting."
+  },
+  "bot_saveroutingcache": {
+    "help": "Requests saving navigation routing data. Separate from Plus movement history. Engine registration: 0.",
+    "confidence": "source checked",
+    "source": "Game module bot frame and registration code, group_22.c. Engine server/sv_bot.c. Support for a corresponding game mechanic depends on the loaded module. Registered value 0 in server/sv_bot.c."
+  },
+  "bot_aasoptimize": {
+    "help": "Navigation file optimization option in the bot library. Do not rely on it to rebuild a missing AAS. Use Scan maps. Engine registration: 0.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 0 in server/sv_bot.c."
+  },
+  "bot_forcewrite": {
+    "help": "Forces navigation data to be written in supported build tools. Engine registration: 0.",
+    "confidence": "source checked",
+    "source": "Engine server/sv_bot.c. Support for a corresponding game mechanic depends on the loaded module. Registered value 0 in server/sv_bot.c."
+  },
+  "bot_forcereachability": {
+    "help": "Requests regeneration of navigation links between areas. Engine registration: 0.",
+    "confidence": "source checked",
+    "source": "Engine server/sv_bot.c. Support for a corresponding game mechanic depends on the loaded module. Registered value 0 in server/sv_bot.c."
+  },
+  "bot_forceclustering": {
+    "help": "Requests rebuilding navigation clusters. Engine registration: 0.",
+    "confidence": "source checked",
+    "source": "Engine server/sv_bot.c. Support for a corresponding game mechanic depends on the loaded module. Registered value 0 in server/sv_bot.c."
+  },
+  "bot_visualizejumppads": {
+    "help": "Visualizes jump pad travel for map debugging. Engine registration: 0.",
+    "confidence": "source checked",
+    "source": "Engine server/sv_bot.c. Support for a corresponding game mechanic depends on the loaded module. Registered value 0 in server/sv_bot.c. Cheat-protected setting."
+  },
+  "bot_reachability": {
+    "help": "Displays travel links from an area during navigation debugging. Use Atlas → Terrain → Links to inspect them without changing this setting. Engine registration: 0.",
+    "confidence": "source checked",
+    "source": "Engine server/sv_bot.c. Support for a corresponding game mechanic depends on the loaded module. Registered value 0 in server/sv_bot.c."
+  },
+  "bot_groundonly": {
+    "help": "Limits navigation debug drawing to ground faces. Does not prevent jumps or other travel. Engine registration: 1.",
+    "confidence": "source checked",
+    "source": "Engine server/sv_bot.c. Support for a corresponding game mechanic depends on the loaded module. Registered value 1 in server/sv_bot.c."
+  },
+  "bot_maxdebugpolys": {
+    "help": "Maximum debug polygons reserved for bot visualization. Does not set a bot limit. Engine registration: 2.",
+    "confidence": "source checked",
+    "source": "Engine server/sv_bot.c. Support for a corresponding game mechanic depends on the loaded module. Registered value 2 in server/sv_bot.c."
+  },
+  "bot_debug": {
+    "help": "Enables bot library debug output or visualizations. Engine registration: 0.",
+    "confidence": "source checked",
+    "source": "Engine server/sv_bot.c. Support for a corresponding game mechanic depends on the loaded module. Registered value 0 in server/sv_bot.c."
+  },
+  "bot_developer": {
+    "help": "Enables developer diagnostics in the bot library. Engine registration: 0.",
+    "confidence": "source checked",
+    "source": "Engine server/sv_bot.c. Support for a corresponding game mechanic depends on the loaded module. Registered value 0 in server/sv_bot.c. Cheat-protected setting."
+  },
+  "sv_auth_engine": {
+    "help": "Engine authentication integration status or policy.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 1 in server/sv_init.c."
+  },
+  "sv_authServerIP": {
+    "help": "Authentication server address. Leave at the configured service address.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value (empty) in server/sv_init.c."
+  },
+  "sv_mapChecksum": {
+    "help": "Checksum of the loaded world. Compare before using a cached route.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value (empty) in server/sv_init.c."
+  },
+  "sv_killserver": {
+    "help": "Internal server shutdown request. Use Stop & process instead.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 0 in server/sv_init.c."
+  },
+  "sv_padPackets": {
+    "help": "Adds padding to network packets for controlled traffic tests.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 0 in server/sv_init.c."
+  },
+  "sv_showloss": {
+    "help": "Displays packet loss diagnostics.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 0 in server/sv_init.c."
+  },
+  "sv_reconnectlimit": {
+    "help": "Minimum delay before accepting a reconnect from the same client.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 3 in server/sv_init.c."
+  },
+  "sv_master1": {
+    "help": "Primary master server address for server listings.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "nextmap": {
+    "help": "Command executed for next map",
+    "source": "Engine / project knowledge; verify version Registered value (empty) in server/sv_init.c.",
+    "confidence": "inferred"
+  },
+  "sv_zombietime": {
+    "help": "Seconds to keep a disconnected client slot for final network messages.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 2 in server/sv_init.c."
+  },
+  "sv_timeout": {
+    "help": "Connection timeout in seconds",
+    "source": "https://urbanterror.fandom.com/wiki/Server_CVARs Registered value 200 in server/sv_init.c.",
+    "confidence": "documented"
+  },
+  "sv_privatePassword": {
+    "help": "Credential; omitted from exports by default",
+    "source": "Engine / project knowledge Registered value (empty) in server/sv_init.c.",
+    "confidence": "inferred"
+  },
+  "rconAllowedSpamIP": {
+    "help": "Address exception for remote console rate limiting. Keep access restrictions in place.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value (empty) in server/sv_init.c."
+  },
+  "sv_referencedPakNames": {
+    "help": "Names of packages referenced by the active server.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value (empty) in server/sv_init.c."
+  },
+  "sv_referencedPaks": {
+    "help": "Checksums of packages referenced by the active server.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value (empty) in server/sv_init.c."
+  },
+  "sv_pakNames": {
+    "help": "Names of loaded packages reported to clients.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value (empty) in server/sv_init.c."
+  },
+  "sv_paks": {
+    "help": "Checksums of loaded packages for content checks.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value (empty) in server/sv_init.c."
+  },
+  "sv_serverid": {
+    "help": "Server instance identifier used to reject stale messages.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 0 in server/sv_init.c."
+  },
+  "sv_privateClients": {
+    "help": "Reserved client slots",
+    "source": "https://urbanterror.fandom.com/wiki/Server_CVARs Registered value 0 in server/sv_init.c.",
+    "confidence": "documented"
+  },
+  "mapname": {
+    "help": "Current map",
+    "source": "Engine / project knowledge; verify version Registered value nomap in server/sv_init.c.",
+    "confidence": "inferred"
+  },
+  "protocol": {
+    "help": "Network protocol number used for compatibility checks.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "sv_keywords": {
+    "help": "Server listing keywords used for discovery.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value (empty) in server/sv_init.c."
+  },
+  "net_qport": {
+    "help": "Client connection identifier for address translation. Use net_port for the listening port.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "showdrop": {
+    "help": "Prints dropped or out-of-order packet diagnostics.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 0 in qcommon/net_chan.c."
+  },
+  "showpackets": {
+    "help": "Prints packet traffic. Disable after testing to limit log volume.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 0 in qcommon/net_chan.c."
+  },
+  "username": {
+    "help": "Local operating system account name where exposed. Redact before sharing.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "sys_cpuid": {
+    "help": "Processor feature identifier supplied by the platform.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "sys_cpustring": {
+    "help": "Processor description reported by the engine.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "win_hinstance": {
+    "help": "Internal Windows application handle. Leave untouched.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value (empty) in win32/win_glimp.c."
+  },
+  "arch": {
+    "help": "Build architecture string.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "version": {
+    "help": "Engine build version",
+    "source": "Engine / project knowledge; verify version",
+    "confidence": "inferred"
+  },
+  "com_buildScript": {
+    "help": "Enables strict asset checks for development builds.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 0 in qcommon/common.c."
+  },
+  "cl_running": {
+    "help": "Client only. Reports whether the client subsystem is running.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 0 in qcommon/common.c."
+  },
+  "sv_running": {
+    "help": "Server running state",
+    "source": "Engine / project knowledge; verify version Registered value 0 in qcommon/common.c.",
+    "confidence": "inferred"
+  },
+  "sv_packetdelay": {
+    "help": "Artificial delay for server packets during network testing.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 0 in qcommon/common.c. Cheat-protected setting."
+  },
+  "cl_packetdelay": {
+    "help": "Client only. Artificial delay for client packets during network testing.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 0 in qcommon/common.c. Cheat-protected setting."
+  },
+  "sv_paused": {
+    "help": "Server pause state.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 0 in qcommon/common.c."
+  },
+  "cl_paused": {
+    "help": "Client only. Client pause request or state.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 0 in qcommon/common.c."
+  },
+  "com_cameraMode": {
+    "help": "Cinematic camera mode flag.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 0 in qcommon/common.c. Cheat-protected setting."
+  },
+  "timedemo": {
+    "help": "Plays a demo as a performance benchmark.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 0 in client/cl_main.c, qcommon/common.c."
+  },
+  "com_speeds": {
+    "help": "Prints frame timing breakdowns.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 0 in qcommon/common.c."
+  },
+  "viewlog": {
+    "help": "Controls the native engine console window. Manager can hide it independently.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 0 in qcommon/common.c. Cheat-protected setting."
+  },
+  "com_dropsim": {
+    "help": "Simulates packet loss. Leave at zero outside tests.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 0 in qcommon/common.c. Cheat-protected setting."
+  },
+  "com_showtrace": {
+    "help": "Prints collision trace counts for profiling.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 0 in qcommon/common.c. Cheat-protected setting."
+  },
+  "fixedtime": {
+    "help": "Overrides frame duration in milliseconds for deterministic tests. Zero uses normal timing.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 0 in qcommon/common.c. Cheat-protected setting."
+  },
+  "timescale": {
+    "help": "Game time multiplier Managed preset: 1.",
+    "source": "Engine / project knowledge; verify version Registered value 1 in qcommon/common.c. Cheat-protected setting.",
+    "confidence": "inferred"
+  },
+  "developer": {
+    "help": "Enables additional engine diagnostics.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 0 in qcommon/common.c."
+  },
+  "auth_cmds_referee": {
+    "help": "Commands available to authenticated referees.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "auth_cmds_member": {
+    "help": "Commands available to authenticated members.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "auth_cmds_friend": {
+    "help": "Commands available to authenticated friends.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "auth_verbosity": {
+    "help": "Level of authentication log detail.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "auth_owners": {
+    "help": "Owner list for the authentication subsystem. Separate from the local profile owner.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "auth_groups": {
+    "help": "Authentication group information.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "auth_notoriety": {
+    "help": "Reputation policy or state provided by authentication.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "auth_tags": {
+    "help": "Account or group tag handling.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "auth_cheaters": {
+    "help": "Cheat-related authentication policy or status. Do not infer an individual ban from this setting.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "auth_enable": {
+    "help": "Controls server authentication support. Separate from local profile registration.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "g_stratTime": {
+    "help": "Strategy time before the action phase of a round.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "g_meltdownTime": {
+    "help": "Meltdown countdown in supported modes.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "g_thawTime": {
+    "help": "Time required to thaw a frozen teammate.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "g_autobalance": {
+    "help": "Automatic team balance policy.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "g_shuffleNoRestart": {
+    "help": "Allows a team shuffle without the usual restart where supported.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "g_inactivityAction": {
+    "help": "Action on inactivity",
+    "source": "https://urbanterror.fandom.com/wiki/CVARS",
+    "confidence": "documented",
+    "type": "enum",
+    "options": {
+      "0": "Kick",
+      "1": "Spectate"
+    }
+  },
+  "g_randomorder": {
+    "help": "Randomizes the order used by the active game rules.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "g_hardcore": {
+    "help": "Hardcore rules preset where implemented.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "g_skins": {
+    "help": "Player skin policy.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "g_noVest": {
+    "help": "Restricts protective vest use.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "g_jumpruns": {
+    "help": "Jump-run mode options for movement practice.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "g_allowGoto": {
+    "help": "Allows the goto practice command on supporting servers.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "g_persistentPositions": {
+    "help": "Keeps practice positions between attempts where supported.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "g_allowPosSaving": {
+    "help": "Allows saving practice positions.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "g_stamina": {
+    "help": "Stamina policy. Managed CTF requests 2 after map load. Sprint decisions use g_plusSprint. Managed preset: 2.",
+    "confidence": "preset checked",
+    "source": "Managed configuration, base CFG comments and tools/run-server.py",
+    "origin": "Shared"
+  },
+  "g_noDamage": {
+    "help": "Suppresses damage for practice where supported.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "g_walljumps": {
+    "help": "Maximum consecutive wall jumps",
+    "source": "https://urbanterror.fandom.com/wiki/CVARS",
+    "confidence": "documented",
+    "type": "number",
+    "min": 0,
+    "max": 10
+  },
+  "g_ctfUnsubWait": {
+    "help": "Waiting period for an unsubstituted CTF player.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "g_NextMap": {
+    "help": "Game-level next map selection. Check the rotation before overriding.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "g_deadchat": {
+    "help": "Visibility of dead-player chat",
+    "source": "https://urbanterror.fandom.com/wiki/Server_CVARs",
+    "confidence": "documented",
+    "type": "enum",
+    "options": {
+      "0": "Hidden",
+      "1": "Team only",
+      "2": "All"
+    }
+  },
+  "g_pauseLength": {
+    "help": "Pause duration; zero is indefinite",
+    "source": "https://urbanterror.fandom.com/wiki/Server_CVARs",
+    "confidence": "documented"
+  },
+  "g_timeoutLength": {
+    "help": "Match timeout duration",
+    "source": "https://urbanterror.fandom.com/wiki/Server_CVARs",
+    "confidence": "documented"
+  },
+  "g_timeouts": {
+    "help": "Match timeout allowance",
+    "source": "https://urbanterror.fandom.com/wiki/Server_CVARs",
+    "confidence": "documented"
+  },
+  "g_nameBlue": {
+    "help": "Blue team name",
+    "source": "Engine / project knowledge; verify version",
+    "confidence": "inferred"
+  },
+  "g_nameRed": {
+    "help": "Red team name",
+    "source": "Engine / project knowledge; verify version",
+    "confidence": "inferred"
+  },
+  "g_healthReport": {
+    "help": "Show killer health report",
+    "source": "Engine / project knowledge; verify version",
+    "confidence": "inferred"
+  },
+  "g_ClientReconnectMin": {
+    "help": "Client reconnect minimum enforced by game rules.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "g_newMapVoteTime": {
+    "help": "Voting window for choosing a new map.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "g_failedVoteTime": {
+    "help": "Failed vote cooldown",
+    "source": "https://urbanterror.fandom.com/wiki/Server_CVARs",
+    "confidence": "documented"
+  },
+  "g_maintainTeam": {
+    "help": "Preserve teams across maps",
+    "source": "https://urbanterror.fandom.com/wiki/Server_CVARs",
+    "confidence": "documented",
+    "type": "boolean"
+  },
+  "g_bulletPredictionThreshold": {
+    "help": "Threshold used by bullet prediction. Leave unchanged without a repeatable comparison.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "g_removeBodyTime": {
+    "help": "How long fallen player bodies remain.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "g_teamkillsForgetTime": {
+    "help": "Teamkill forgiveness interval",
+    "source": "https://urbanterror.fandom.com/wiki/Server_CVARs",
+    "confidence": "documented"
+  },
+  "g_refNoExec": {
+    "help": "Restricts referee access to configuration execution.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "g_refNoBan": {
+    "help": "Restricts referee ban privileges.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "g_referee": {
+    "help": "Game referee feature or status.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "g_refClient": {
+    "help": "Client slot associated with referee state.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "g_refPass": {
+    "help": "Credential; omitted from exports by default",
+    "source": "Engine / project knowledge",
+    "confidence": "inferred"
+  },
+  "g_allowChat": {
+    "help": "Chat permissions",
+    "source": "https://urbanterror.fandom.com/wiki/Server_CVARs",
+    "confidence": "documented",
+    "type": "enum",
+    "options": {
+      "0": "Disabled",
+      "1": "Team only",
+      "2": "All"
+    }
+  },
+  "g_survivorrule": {
+    "help": "Rule selection for Survivor matches.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "g_gear": {
+    "help": "Equipment restriction encoding; version dependent",
+    "source": "https://urbanterror.fandom.com/wiki/Server_CVARs",
+    "confidence": "documented"
+  },
+  "g_dedAutoChat": {
+    "help": "Automatic dedicated server chat behavior.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "g_filterBan": {
+    "help": "Selects whether the IP filter list denies or admits matching addresses. Review the list before changing.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "g_logSync": {
+    "help": "Flush game log writes",
+    "source": "https://urbanterror.fandom.com/wiki/Server_CVARs",
+    "confidence": "documented",
+    "type": "boolean"
+  },
+  "g_loghits": {
+    "help": "Record individual hits",
+    "source": "https://urbanterror.fandom.com/wiki/Server_CVARs",
+    "confidence": "documented",
+    "type": "boolean"
+  },
+  "g_logroll": {
+    "help": "Rotate game logs",
+    "source": "https://urbanterror.fandom.com/wiki/Server_CVARs",
+    "confidence": "documented",
+    "type": "boolean"
+  },
+  "g_teamAutoJoin": {
+    "help": "Automatically join players to teams",
+    "source": "https://urbanterror.fandom.com/wiki/Server_CVARs",
+    "confidence": "documented",
+    "type": "boolean"
+  },
+  "g_maxGameClients": {
+    "help": "Active player cap; zero permits all slots",
+    "source": "https://urbanterror.fandom.com/wiki/Server_CVARs",
+    "confidence": "documented"
+  },
+  "cm_playerCurveClip": {
+    "help": "Controls player collision against curved surfaces.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 1 in qcommon/cm_load.c. Cheat-protected setting."
+  },
+  "net_socksPassword": {
+    "help": "Credential; omitted from exports by default",
+    "source": "Engine / project knowledge Registered value (empty) in qcommon/net_ip.c.",
+    "confidence": "inferred"
+  },
+  "net_socksUsername": {
+    "help": "SOCKS proxy account name. Redact when sharing.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value (empty) in qcommon/net_ip.c."
+  },
+  "net_socksPort": {
+    "help": "SOCKS proxy port.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 1080 in qcommon/net_ip.c."
+  },
+  "net_socksServer": {
+    "help": "SOCKS proxy hostname or address.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value (empty) in qcommon/net_ip.c."
+  },
+  "net_socksEnabled": {
+    "help": "Enables networking through the configured SOCKS proxy.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 0 in qcommon/net_ip.c."
+  },
+  "net_noudp": {
+    "help": "Disables UDP networking. Can prevent clients connecting.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 0 in qcommon/net_ip.c."
+  },
+  "sv_demofolder": {
+    "help": "Server demo destination folder. Separate from the Plus review directory.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value serverdemos in server/sv_init.c."
+  },
+  "sv_tellprefix": {
+    "help": "Prefix for private server messages.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value console_tell:  in server/sv_init.c."
+  },
+  "sv_sayprefix": {
+    "help": "Prefix for public server messages.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value console:  in server/sv_init.c."
+  },
+  "sv_demonotice": {
+    "help": "Notice shown for server demo recording. Separate from Plus replay consent.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value Smile! You're on camera! in server/sv_init.c."
+  },
+  "sv_lanForceRate": {
+    "help": "Applies server rate rules to local network clients.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 1 in server/sv_init.c."
+  },
+  "sv_dlURL": {
+    "help": "Download repository address",
+    "source": "https://urbanterror.fandom.com/wiki/Server_CVARs Registered value (empty) in server/sv_init.c.",
+    "confidence": "documented"
+  },
+  "sv_clientsPerIp": {
+    "help": "Concurrent client limit for one IP. Shared networks may have several players.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 3 in server/sv_init.c."
+  },
+  "sv_newpurelist": {
+    "help": "Selects the package-list format for pure content checks.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 0 in server/sv_init.c."
+  },
+  "sv_maxPing": {
+    "help": "Maximum connection ping",
+    "source": "https://urbanterror.fandom.com/wiki/Server_CVARs Registered value 0 in server/sv_init.c.",
+    "confidence": "documented"
+  },
+  "sv_minPing": {
+    "help": "Minimum connection ping",
+    "source": "https://urbanterror.fandom.com/wiki/Server_CVARs Registered value 0 in server/sv_init.c.",
+    "confidence": "documented"
+  },
+  "sv_maxRate": {
+    "help": "Maximum per-client network rate",
+    "source": "https://urbanterror.fandom.com/wiki/Server_CVARs Registered value 0 in server/sv_init.c.",
+    "confidence": "documented"
+  },
+  "sv_minRate": {
+    "help": "Minimum client data rate allowed by the server.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 0 in server/sv_init.c."
+  },
+  "dmflags": {
+    "help": "Deathmatch rule bitmask. Meanings vary with the module.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 0 in server/sv_init.c."
+  },
+  "vm_ui": {
+    "help": "Execution mode for the user interface module.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 2 in qcommon/vm.c."
+  },
+  "vm_game": {
+    "help": "Execution mode for server gameplay code. The bundled runner requests 2.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 2 in qcommon/vm.c."
+  },
+  "vm_cgame": {
+    "help": "Execution mode for the client gameplay module.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 2 in qcommon/vm.c."
+  },
+  "com_singlecore": {
+    "help": "Single-core scheduling preference. Does not enable parallel bot decisions.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 2 in win32/win_main.c."
+  },
+  "logfileName": {
+    "help": "Engine console log filename. Managed sessions use qconsole.log. Managed preset: \"qconsole.log\".",
+    "confidence": "preset checked",
+    "source": "Managed configuration, base CFG comments and tools/run-server.py Registered value qconsole.log in qcommon/common.c."
+  },
+  "com_altivec": {
+    "help": "Optional processor acceleration on AltiVec-capable systems.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 1 in qcommon/common.c."
+  },
+  "in_midi": {
+    "help": "Client only. Enables MIDI input devices.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 0 in win32/win_input.c."
+  },
+  "in_midiport": {
+    "help": "Client only. MIDI input port.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 1 in win32/win_input.c."
+  },
+  "in_midichannel": {
+    "help": "Client only. MIDI input channel.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 1 in win32/win_input.c."
+  },
+  "in_mididevice": {
+    "help": "Client only. Selected MIDI device.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 0 in win32/win_input.c."
+  },
+  "in_logitechbug": {
+    "help": "Client only. Mouse compatibility workaround for certain Logitech drivers.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 0 in win32/win_input.c."
+  },
+  "in_joystick": {
+    "help": "Client only. Enables joystick input.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 0 in unix/linux_glimp.c, unix/sdl_glimp.c, win32/win_input.c."
+  },
+  "in_joyBallScale": {
+    "help": "Client only. Scale for joystick trackball motion.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 0.02 in win32/win_input.c."
+  },
+  "joy_threshold": {
+    "help": "Joystick movement threshold for ignoring small axis drift.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 0.15 in unix/linux_glimp.c, unix/sdl_glimp.c, win32/win_input.c."
+  },
+  "cl_autoRecordDemo": {
+    "help": "Client only. Automatically starts client demo recording.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 0 in client/cl_main.c."
+  },
+  "cl_aviFrameRate": {
+    "help": "Client only. Frame rate for client AVI capture.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 25 in client/cl_main.c."
+  },
+  "cl_aviMotionJpeg": {
+    "help": "Client only. Chooses Motion JPEG encoding for AVI capture.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 1 in client/cl_main.c."
+  },
+  "cl_yawspeed": {
+    "help": "Client only. Keyboard horizontal turn speed.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 140 in client/cl_main.c."
+  },
+  "cl_run": {
+    "help": "Client only. Makes running the default movement mode.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 1 in client/cl_main.c."
+  },
+  "sensitivity": {
+    "help": "Base mouse sensitivity.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 5 in client/cl_main.c."
+  },
+  "cl_mouseAccel": {
+    "help": "Client only. Mouse acceleration strength.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 0 in client/cl_main.c."
+  },
+  "cl_freelook": {
+    "help": "Client only. Allows vertical mouse look without holding a look key.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 1 in client/cl_main.c."
+  },
+  "cl_mouseAccelStyle": {
+    "help": "Client only. Selects the mouse acceleration curve.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 0 in client/cl_main.c."
+  },
+  "cl_mouseAccelOffset": {
+    "help": "Client only. Offset parameter for the selected mouse acceleration curve.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 5 in client/cl_main.c."
+  },
+  "cl_lastServerAddress": {
+    "help": "Client only. Most recent server address. Redact if private.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value (empty) in client/cl_main.c."
+  },
+  "cl_cURLLib": {
+    "help": "Client only. Library used by the client for HTTP downloads.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "r_inGameVideo": {
+    "help": "Client only. Allows video playback on in-game surfaces.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_autoswitch": {
+    "help": "Client only. Automatic weapon selection after pickups.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 1 in client/cl_main.c."
+  },
+  "m_pitch": {
+    "help": "Client only. Vertical mouse scale. The sign sets pitch direction.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 0.022 in client/cl_main.c."
+  },
+  "m_yaw": {
+    "help": "Client only. Horizontal mouse scale.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 0.022 in client/cl_main.c."
+  },
+  "m_forward": {
+    "help": "Client only. Mouse scale for forward movement bindings.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 0.25 in client/cl_main.c."
+  },
+  "m_side": {
+    "help": "Client only. Mouse scale for sideways movement bindings.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 0.25 in client/cl_main.c."
+  },
+  "m_filter": {
+    "help": "Client only. Smooths mouse movement by averaging recent input.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cl_maxPing": {
+    "help": "Client only. Ping threshold used in server browsing.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 800 in client/cl_main.c."
+  },
+  "cl_lanForcePackets": {
+    "help": "Client only. Forces frequent packet sends on local networks.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 1 in client/cl_main.c."
+  },
+  "cl_guidServerUniq": {
+    "help": "Client only. Uses a different client GUID for different server addresses. Changing identity behavior may split player history.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 1 in client/cl_main.c."
+  },
+  "color1": {
+    "help": "Primary player effect color.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 4 in client/cl_main.c."
+  },
+  "color2": {
+    "help": "Secondary player effect color.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 5 in client/cl_main.c."
+  },
+  "handicap": {
+    "help": "Player handicap value in supporting game modes.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 100 in client/cl_main.c."
+  },
+  "sex": {
+    "help": "Player profile gender field for compatible models or messages.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value male in client/cl_main.c."
+  },
+  "cg_viewsize": {
+    "help": "Client only. Size of the rendered game viewport.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 100 in client/cl_main.c."
+  },
+  "cl_master": {
+    "help": "Client only. Master server selection for browsing.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cl_master1": {
+    "help": "Client only. First master server address.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cl_master2": {
+    "help": "Client only. Second master server address.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cl_master3": {
+    "help": "Client only. Third master server address.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "r_glDriver": {
+    "help": "Client only. Graphics driver library selection.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "r_allowExtensions": {
+    "help": "Client only. Allows optional graphics API extensions.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 1 in renderer/tr_init.c."
+  },
+  "r_ext_gamma_control": {
+    "help": "Client only. Allows hardware gamma adjustment through a driver extension.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 1 in renderer/tr_init.c."
+  },
+  "r_ext_multitexture": {
+    "help": "Client only. Allows multiple textures in one rendering pass.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 1 in renderer/tr_init.c."
+  },
+  "r_ext_compiled_vertex_array": {
+    "help": "Client only. Uses compiled vertex arrays where supported.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 1 in renderer/tr_init.c."
+  },
+  "r_ext_texture_env_add": {
+    "help": "Client only. Allows additive texture blending through an extension.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "r_ext_texture_filter_anisotropic": {
+    "help": "Client only. Allows anisotropic filtering for angled surfaces.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 0 in renderer/tr_init.c."
+  },
+  "r_ext_max_anisotropy": {
+    "help": "Client only. Requested level of anisotropic texture filtering.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 2 in renderer/tr_init.c."
+  },
+  "r_roundImagesDown": {
+    "help": "Client only. Rounds resampled texture sizes downward to save memory.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 1 in renderer/tr_init.c."
+  },
+  "r_detailtextures": {
+    "help": "Client only. Enables additional surface detail textures.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 1 in renderer/tr_init.c."
+  },
+  "r_stereo": {
+    "help": "Client only. Requests stereo rendering on supported displays.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 0 in renderer/tr_init.c."
+  },
+  "r_stencilbits": {
+    "help": "Client only. Requested stencil buffer precision in bits.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "r_depthbits": {
+    "help": "Client only. Requested depth buffer precision in bits.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 0 in renderer/tr_init.c."
+  },
+  "r_ignorehwgamma": {
+    "help": "Client only. Bypasses hardware gamma controls.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 0 in renderer/tr_init.c."
+  },
+  "r_customwidth": {
+    "help": "Client only. Width in pixels for a custom display mode.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 1600 in renderer/tr_init.c."
+  },
+  "r_customheight": {
+    "help": "Client only. Height in pixels for a custom display mode.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 1024 in renderer/tr_init.c."
+  },
+  "r_customPixelAspect": {
+    "help": "Client only. Pixel aspect ratio used by the custom resolution.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 1 in renderer/tr_init.c."
+  },
+  "r_simpleMipMaps": {
+    "help": "Client only. Uses a simpler texture downsampling algorithm.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 1 in renderer/tr_init.c."
+  },
+  "r_vertexLight": {
+    "help": "Client only. Uses per-vertex lighting instead of lightmaps.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 0 in renderer/tr_init.c."
+  },
+  "r_subdivisions": {
+    "help": "Client only. Controls curved surface tessellation. Larger values generally reduce detail.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 4 in renderer/tr_init.c."
+  },
+  "r_smp": {
+    "help": "Client only. Requests a separate rendering thread where supported. Unrelated to bot AI.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 0 in renderer/tr_init.c."
+  },
+  "r_ignoreFastPath": {
+    "help": "Client only. Bypasses optimized rendering paths for diagnostics.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 1 in renderer/tr_init.c."
+  },
+  "r_lodbias": {
+    "help": "Client only. Bias for model level of detail. Higher values generally reduce detail.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 0 in renderer/tr_init.c."
+  },
+  "r_flares": {
+    "help": "Client only. Enables light flare effects.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 0 in renderer/tr_init.c."
+  },
+  "r_ignoreGLErrors": {
+    "help": "Client only. Suppresses graphics error checks.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 1 in renderer/tr_init.c."
+  },
+  "r_fastsky": {
+    "help": "Client only. Uses simplified sky rendering.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 0 in renderer/tr_init.c."
+  },
+  "r_drawSun": {
+    "help": "Client only. Draws the sun effect where defined by the map.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 0 in renderer/tr_init.c."
+  },
+  "r_dlightBacks": {
+    "help": "Client only. Controls dynamic lighting on back-facing surfaces.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 1 in renderer/tr_init.c."
+  },
+  "r_finish": {
+    "help": "Client only. Waits for graphics work to complete each frame. Useful for profiling.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 0 in renderer/tr_init.c."
+  },
+  "r_facePlaneCull": {
+    "help": "Client only. Skips surfaces facing away from the camera.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 1 in renderer/tr_init.c."
+  },
+  "r_railWidth": {
+    "help": "Client only. Width of the rail trail effect in supporting games.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 16 in renderer/tr_init.c."
+  },
+  "r_railCoreWidth": {
+    "help": "Client only. Width of the central rail beam.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 6 in renderer/tr_init.c."
+  },
+  "r_railSegmentLength": {
+    "help": "Client only. Length of segments in a rail trail.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 32 in renderer/tr_init.c."
+  },
+  "r_GLlibCoolDownMsec": {
+    "help": "Client only. Delay in milliseconds during graphics library shutdown or reload.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 0 in renderer/tr_init.c."
+  },
+  "r_lastValidRenderer": {
+    "help": "Client only. Last successfully initialized renderer identifier.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value (uninitialized) in unix/linux_glimp.c, unix/sdl_glimp.c, win32/win_glimp.c."
+  },
+  "vid_xpos": {
+    "help": "Horizontal position of the game window.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "vid_ypos": {
+    "help": "Vertical position of the game window.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "s_mixahead": {
+    "help": "Client only. Amount of audio mixed ahead of playback. More buffering can add latency.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 0.2 in client/snd_dma.c."
+  },
+  "s_mixPreStep": {
+    "help": "Client only. Audio mixer timing offset used when preparing samples.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 0.05 in client/snd_dma.c."
+  },
+  "s_dev": {
+    "help": "Client only. Audio device selection or diagnostic value for the active backend.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value (empty) in client/snd_dma.c."
+  },
+  "dmaEX_StereoSeparation": {
+    "help": "Stereo channel separation for the DMA audio mixer.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 0.9 in client/snd_dmahd.c."
+  },
+  "com_soundMegs": {
+    "help": "Memory budget for sound assets in megabytes.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_ffa_fraglimit": {
+    "help": "Client only. Free-for-all score limit in the setup menu.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_ffa_timelimit": {
+    "help": "Client only. Free-for-all time limit in the setup menu.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_tourney_fraglimit": {
+    "help": "Client only. Tournament score limit in the setup menu.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_tourney_timelimit": {
+    "help": "Client only. Tournament time limit in the setup menu.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_team_fraglimit": {
+    "help": "Client only. Team deathmatch score limit in the setup menu.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_team_timelimit": {
+    "help": "Client only. Team deathmatch time limit in the setup menu.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_team_friendly": {
+    "help": "Client only. Friendly fire choice for team deathmatch setup.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_ctf_capturelimit": {
+    "help": "Client only. Capture limit for CTF setup.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_ctf_timelimit": {
+    "help": "Client only. Time limit for CTF setup.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_ctf_friendly": {
+    "help": "Client only. Friendly fire choice for CTF setup.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "g_spScores1": {
+    "help": "Single-player scores at difficulty 1.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "g_spScores2": {
+    "help": "Single-player scores at difficulty 2.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "g_spScores3": {
+    "help": "Single-player scores at difficulty 3.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "g_spScores4": {
+    "help": "Single-player scores at difficulty 4.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "g_spScores5": {
+    "help": "Single-player scores at difficulty 5.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "g_spAwards": {
+    "help": "Saved single-player awards.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "g_spVideos": {
+    "help": "Unlocked single-player cinematics.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "g_spSkill": {
+    "help": "Bot difficulty preset. Managed rosters explicitly spawn Plus at skill 5. Managed preset: 5.",
+    "confidence": "preset checked",
+    "source": "Managed configuration, base CFG comments and tools/run-server.py"
+  },
+  "ui_browserMaster": {
+    "help": "Client only. Master server selected in the browser.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_browserGameType": {
+    "help": "Client only. Game mode filter in the browser.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_brassTime": {
+    "help": "Client only. Lifetime of ejected shell casings.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_marks": {
+    "help": "Client only. Shows impact marks on surfaces.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "server1": {
+    "help": "Client only. Saved favorite server address in browser slot 1. Check for private addresses before exporting.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "server2": {
+    "help": "Client only. Saved favorite server address in browser slot 2. Check for private addresses before exporting.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "server3": {
+    "help": "Client only. Saved favorite server address in browser slot 3. Check for private addresses before exporting.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "server4": {
+    "help": "Client only. Saved favorite server address in browser slot 4. Check for private addresses before exporting.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "server5": {
+    "help": "Client only. Saved favorite server address in browser slot 5. Check for private addresses before exporting.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "server6": {
+    "help": "Client only. Saved favorite server address in browser slot 6. Check for private addresses before exporting.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "server7": {
+    "help": "Client only. Saved favorite server address in browser slot 7. Check for private addresses before exporting.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "server8": {
+    "help": "Client only. Saved favorite server address in browser slot 8. Check for private addresses before exporting.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "server9": {
+    "help": "Client only. Saved favorite server address in browser slot 9. Check for private addresses before exporting.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "server10": {
+    "help": "Client only. Saved favorite server address in browser slot 10. Check for private addresses before exporting.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "server11": {
+    "help": "Client only. Saved favorite server address in browser slot 11. Check for private addresses before exporting.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "server12": {
+    "help": "Client only. Saved favorite server address in browser slot 12. Check for private addresses before exporting.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "server13": {
+    "help": "Client only. Saved favorite server address in browser slot 13. Check for private addresses before exporting.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "server14": {
+    "help": "Client only. Saved favorite server address in browser slot 14. Check for private addresses before exporting.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "server15": {
+    "help": "Client only. Saved favorite server address in browser slot 15. Check for private addresses before exporting.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "server16": {
+    "help": "Client only. Saved favorite server address in browser slot 16. Check for private addresses before exporting.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_teamName": {
+    "help": "Client only. Team name selected in the menu.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_opponentName": {
+    "help": "Client only. Opponent selected in the team menu.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_redteam": {
+    "help": "Client only. Red side team preset.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_blueteam": {
+    "help": "Client only. Blue side team preset.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_dedicated": {
+    "help": "Client only. Dedicated server option in the hosting menu.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_gametype": {
+    "help": "Client only. Game type chosen in the menu.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_actualNetGametype": {
+    "help": "Client only. Network mode identifier resolved from the menu choice.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_redteam1": {
+    "help": "Client only. Red team position 1 in the match setup menu.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_redteam2": {
+    "help": "Client only. Red team position 2 in the match setup menu.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_redteam3": {
+    "help": "Client only. Red team position 3 in the match setup menu.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_redteam4": {
+    "help": "Client only. Red team position 4 in the match setup menu.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_redteam5": {
+    "help": "Client only. Red team position 5 in the match setup menu.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_blueteam1": {
+    "help": "Client only. Blue team position 1 in the match setup menu.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_blueteam2": {
+    "help": "Client only. Blue team position 2 in the match setup menu.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_blueteam3": {
+    "help": "Client only. Blue team position 3 in the match setup menu.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_blueteam4": {
+    "help": "Client only. Blue team position 4 in the match setup menu.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_blueteam5": {
+    "help": "Client only. Blue team position 5 in the match setup menu.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_menuFiles": {
+    "help": "Client only. Menu definition file used at UI startup.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_currentMap": {
+    "help": "Client only. Map selected for local play.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_currentNetMap": {
+    "help": "Client only. Map selected for network play.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_mapIndex": {
+    "help": "Client only. Currently selected map list index.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_selectedPlayer": {
+    "help": "Client only. Highlighted teammate or player slot.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_selectedPlayerName": {
+    "help": "Client only. Name attached to the selected player slot.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_lastServerRefresh_0": {
+    "help": "Client only. Last server refresh for list 0.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_lastServerRefresh_1": {
+    "help": "Client only. Last server refresh for list 1.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_lastServerRefresh_2": {
+    "help": "Client only. Last server refresh for list 2.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_lastServerRefresh_3": {
+    "help": "Client only. Last server refresh for list 3.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_scoreAccuracy": {
+    "help": "Client only. Accuracy shown in the results screen.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_scoreImpressives": {
+    "help": "Client only. Impressive awards shown in match results.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_scoreExcellents": {
+    "help": "Client only. Excellent awards shown in match results.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_scoreCaptures": {
+    "help": "Client only. Flag captures shown in match results.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_scoreDefends": {
+    "help": "Client only. Defense awards shown in match results.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_scoreAssists": {
+    "help": "Client only. Assists shown in match results.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_scoreGauntlets": {
+    "help": "Client only. Gauntlet awards in supporting score screens.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_scoreScore": {
+    "help": "Client only. Final score shown in match results.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_scorePerfect": {
+    "help": "Client only. Perfect match indicator in results.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_scoreTeam": {
+    "help": "Client only. Team result shown in the score menu.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_scoreBase": {
+    "help": "Client only. Base score before bonuses.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_scoreTime": {
+    "help": "Client only. Completion time in match results.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_scoreTimeBonus": {
+    "help": "Client only. Time bonus displayed on the results screen.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_scoreSkillBonus": {
+    "help": "Client only. Difficulty bonus displayed on the results screen.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_scoreShutoutBonus": {
+    "help": "Client only. Shutout bonus displayed on the results screen.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_smallFont": {
+    "help": "Client only. Threshold for using the small menu font.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_bigFont": {
+    "help": "Client only. Threshold for using the large menu font.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_findPlayer": {
+    "help": "Client only. Player name search in the server browser.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_q3model": {
+    "help": "Client only. Quake-style model selection preference.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_hudFiles": {
+    "help": "Client only. HUD definition file loaded by client gameplay.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_recordSPDemo": {
+    "help": "Client only. Records a single-player demo where supported.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_teamArenaFirstRun": {
+    "help": "Client only. Tracks initial menu setup for Team Arena features.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_serverStatusTimeOut": {
+    "help": "Client only. Timeout for server browser status responses.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_currentmodel": {
+    "help": "Client only. Current player model selection.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_ingameMaster": {
+    "help": "Client only. Master server choice for the in-game browser.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cl_auth_enable": {
+    "help": "Client only. Client authentication preference.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "g_instagib": {
+    "help": "One-hit elimination rules where supported.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "g_funstuff": {
+    "help": "Permit cosmetic funstuff",
+    "source": "https://urbanterror.fandom.com/wiki/Server_CVARs",
+    "confidence": "documented",
+    "type": "boolean"
+  },
+  "g_allowForceSkins": {
+    "help": "Allows forced player skins.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "g_armbands": {
+    "help": "Armband color policy",
+    "source": "https://urbanterror.fandom.com/wiki/Server_CVARs",
+    "confidence": "documented",
+    "type": "enum",
+    "options": {
+      "0": "Player choice",
+      "1": "Team color",
+      "2": "Random"
+    }
+  },
+  "g_password": {
+    "help": "Credential; omitted from exports by default",
+    "source": "Engine / project knowledge",
+    "confidence": "inferred"
+  },
+  "g_log": {
+    "help": "Game log filename",
+    "source": "https://urbanterror.fandom.com/wiki/Server_CVARs",
+    "confidence": "documented"
+  },
+  "g_mapcycle": {
+    "help": "Map rotation filename",
+    "source": "https://urbanterror.fandom.com/wiki/Map_Cycles",
+    "confidence": "documented"
+  },
+  "g_allowvote": {
+    "help": "Voting permission bitmask",
+    "source": "https://urbanterror.fandom.com/wiki/Server_CVARs",
+    "confidence": "documented"
+  },
+  "g_maxteamkills": {
+    "help": "Teamkill threshold",
+    "source": "https://urbanterror.fandom.com/wiki/Server_CVARs",
+    "confidence": "documented"
+  },
+  "g_teamforcebalance": {
+    "help": "Enforce team balance",
+    "source": "https://urbanterror.fandom.com/wiki/Server_CVARs",
+    "confidence": "documented",
+    "type": "boolean"
+  },
+  "g_friendlyfire": {
+    "help": "Team damage and teamkill enforcement",
+    "source": "https://urbanterror.fandom.com/wiki/Server_CVARs",
+    "confidence": "documented",
+    "type": "enum",
+    "options": {
+      "0": "Off",
+      "1": "On with enforcement",
+      "2": "On without kicks"
+    }
+  },
+  "g_antiwarptol": {
+    "help": "Antiwarp tolerance",
+    "source": "https://urbanterror.fandom.com/wiki/Server_CVARs",
+    "confidence": "documented"
+  },
+  "g_antiwarp": {
+    "help": "Enable movement antiwarp",
+    "source": "https://urbanterror.fandom.com/wiki/Server_CVARs",
+    "confidence": "documented",
+    "type": "boolean"
+  },
+  "g_maxrounds": {
+    "help": "Round limit; zero disables limit",
+    "source": "https://urbanterror.fandom.com/wiki/Server_CVARs",
+    "confidence": "documented"
+  },
+  "g_suddendeath": {
+    "help": "Enable tie-breaking round",
+    "source": "https://urbanterror.fandom.com/wiki/Server_CVARs",
+    "confidence": "documented",
+    "type": "boolean"
+  },
+  "g_respawnprotection": {
+    "help": "Spawn immunity duration",
+    "source": "https://urbanterror.fandom.com/wiki/Server_CVARs",
+    "confidence": "documented"
+  },
+  "g_respawndelay": {
+    "help": "Respawn delay in seconds",
+    "source": "https://urbanterror.fandom.com/wiki/Server_CVARs",
+    "confidence": "documented"
+  },
+  "g_bluewave": {
+    "help": "Blue team respawn wave interval",
+    "source": "https://urbanterror.fandom.com/wiki/Server_CVARs",
+    "confidence": "documented"
+  },
+  "g_redwave": {
+    "help": "Red team respawn wave interval",
+    "source": "https://urbanterror.fandom.com/wiki/Server_CVARs",
+    "confidence": "documented"
+  },
+  "g_waverespawns": {
+    "help": "Use team respawn waves",
+    "source": "https://urbanterror.fandom.com/wiki/Server_CVARs",
+    "confidence": "documented",
+    "type": "boolean"
+  },
+  "g_hotpotato": {
+    "help": "Flag holding timeout in minutes",
+    "source": "https://urbanterror.fandom.com/wiki/Server_CVARs",
+    "confidence": "documented"
+  },
+  "g_flagreturntime": {
+    "help": "Dropped flag return delay",
+    "source": "https://urbanterror.fandom.com/wiki/Server_CVARs",
+    "confidence": "documented"
+  },
+  "g_bombdefusetime": {
+    "help": "Bomb defuse duration",
+    "source": "https://urbanterror.fandom.com/wiki/Server_CVARs",
+    "confidence": "documented"
+  },
+  "g_bombexplodetime": {
+    "help": "Planted bomb fuse duration",
+    "source": "https://urbanterror.fandom.com/wiki/Server_CVARs",
+    "confidence": "documented"
+  },
+  "g_roundtime": {
+    "help": "Round duration in minutes",
+    "source": "https://urbanterror.fandom.com/wiki/Server_CVARs",
+    "confidence": "documented"
+  },
+  "g_swaproles": {
+    "help": "Swap team roles before advancing map",
+    "source": "https://urbanterror.fandom.com/wiki/Server_CVARs",
+    "confidence": "documented",
+    "type": "boolean"
+  },
+  "bot_enable": {
+    "help": "Enable bot subsystem Managed preset: 1.",
+    "source": "Engine server/sv_bot.c. Support for a corresponding game mechanic depends on the loaded module. Registered value 1 in server/sv_bot.c, server/sv_game.c.",
+    "confidence": "source checked"
+  },
+  "sv_master5": {
+    "help": "Fifth master server address for listings.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value (empty) in server/sv_init.c."
+  },
+  "sv_master4": {
+    "help": "Fourth master server address for listings.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value (empty) in server/sv_init.c."
+  },
+  "sv_master3": {
+    "help": "Third master server address for listings.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "sv_master2": {
+    "help": "Second master server address for listings.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "g_cahtime": {
+    "help": "Capture-and-hold scoring interval",
+    "source": "https://urbanterror.fandom.com/wiki/Server_CVARs",
+    "confidence": "documented"
+  },
+  "timelimit": {
+    "help": "Map duration in minutes; zero disables limit Managed preset: 0.",
+    "source": "https://urbanterror.fandom.com/wiki/Server_CVARs Registered value 0 in server/sv_init.c.",
+    "confidence": "documented"
+  },
+  "fraglimit": {
+    "help": "Score limit; zero disables limit Managed preset: 0.",
+    "source": "https://urbanterror.fandom.com/wiki/Server_CVARs Registered value 20 in server/sv_init.c.",
+    "confidence": "documented"
+  },
+  "g_followstrict": {
+    "help": "Restrict spectator following",
+    "source": "https://urbanterror.fandom.com/wiki/Server_CVARs",
+    "confidence": "documented",
+    "type": "boolean"
+  },
+  "sv_strictauth": {
+    "help": "Strict authentication policy on compatible services.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "sv_hostname": {
+    "help": "Public server name",
+    "source": "https://urbanterror.fandom.com/wiki/Server_CVARs Registered value noname in server/sv_init.c.",
+    "confidence": "documented"
+  },
+  "capturelimit": {
+    "help": "Flag capture limit; zero disables limit Managed preset: 0.",
+    "source": "https://urbanterror.fandom.com/wiki/Server_CVARs",
+    "confidence": "documented"
+  },
+  "sv_joinmessage": {
+    "help": "Message shown on joining",
+    "source": "https://urbanterror.fandom.com/wiki/Server_CVARs",
+    "confidence": "documented"
+  },
+  "g_motd": {
+    "help": "Message displayed during connection",
+    "source": "https://urbanterror.fandom.com/wiki/Server_CVARs",
+    "confidence": "documented"
+  },
+  "g_warmup": {
+    "help": "Warmup duration in seconds Managed preset: 0.",
+    "source": "https://urbanterror.fandom.com/wiki/Server_CVARs",
+    "confidence": "documented"
+  },
+  "sv_floodprotect": {
+    "help": "Limits rapid repeated client commands to reduce flooding.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "sv_pure": {
+    "help": "Enforce pure package checks",
+    "source": "https://urbanterror.fandom.com/wiki/Server_CVARs Registered value 1 in server/sv_init.c.",
+    "confidence": "documented",
+    "type": "boolean"
+  },
+  "sv_maxclients": {
+    "help": "Total client slots",
+    "source": "https://urbanterror.fandom.com/wiki/Server_CVARs Registered value 8 in server/sv_init.c.",
+    "confidence": "documented"
+  },
+  "sv_force40Snaps": {"help":"When sv_fps is 40, allow remote stock clients up to 40 snapshots per second subject to rate limits. Default 0. Enable with 1.","confidence":"engine source","source":"server/sv_snapshot.c and sv_init.c","origin":"Plus"},
+  "sv_fps": {
+    "help": "Server simulation rate in Hz. Plus supports 20 and 40. Verify the actual rate after map load.",
+    "confidence": "preset checked",
+    "source": "Managed configuration, base CFG comments and tools/run-server.py Registered value 20 in server/sv_init.c.",
+    "origin": "Shared"
+  },
+  "g_gametype": {
+    "help": "Game mode identifier Managed preset: 7.",
+    "source": "https://urbanterror.fandom.com/wiki/Config%3A_Default_Server Registered value 0 in server/sv_ccmds.c, server/sv_init.c.",
+    "confidence": "documented",
+    "type": "enum",
+    "options": {
+      "0": "Free for All",
+      "1": "Last Man Standing",
+      "3": "Team Deathmatch",
+      "4": "Team Survivor",
+      "5": "Follow the Leader",
+      "6": "Capture and Hold",
+      "7": "Capture the Flag",
+      "8": "Bomb",
+      "9": "Jump Training"
+    }
+  },
+  "g_matchmode": {
+    "help": "Enable competitive match controls",
+    "source": "https://urbanterror.fandom.com/wiki/Server_CVARs",
+    "confidence": "documented",
+    "type": "boolean"
+  },
+  "cl_pitchspeed": {
+    "help": "Client only. Keyboard vertical look speed.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 140 in client/cl_main.c."
+  },
+  "cg_leftHand": {
+    "help": "Client only. Left-handed weapon display.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_exposeBots": {
+    "help": "Client only. Identification of bots in the client display where supported.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_noci": {
+    "help": "Client only. Client display option associated with the connection interruption indicator. Exact behavior needs client verification.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_drawHands": {
+    "help": "Client only. Displays the first-person hands model.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_drawFlagCaptureTime": {
+    "help": "Client only. Shows flag capture timing.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_drawMapLocation": {
+    "help": "Client only. Shows the current location name.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_drawhealth": {
+    "help": "Client only. Displays player health in the HUD.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_drawKillLog": {
+    "help": "Client only. Displays recent eliminations.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_drawKeys": {
+    "help": "Client only. Shows movement key inputs.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_autopickup": {
+    "help": "Client only. Automatic item pickup preference.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_demoFov": {
+    "help": "Client only. Field of view while watching a client demo.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_cleanFollow": {
+    "help": "Client only. Simplifies the HUD when following a player.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_ghost": {
+    "help": "Client only. Ghost display in supported practice modes.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_countdownSound": {
+    "help": "Client only. Audible countdown cues.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_radioPos": {
+    "help": "Client only. Radio message placement.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "sv_battleye": {
+    "help": "Server integration flag for BattlEye. A flag alone does not confirm service availability.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cl_battleye": {
+    "help": "Client only. Client integration flag for BattlEye.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_physics": {
+    "help": "Client only. Client physics or prediction option. Cannot set the authoritative server movement rules.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_optimize": {
+    "help": "Client only. Client performance optimization option.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_predictitems": {
+    "help": "Client only. Predicts local item pickups before server confirmation.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_sfxbrasstime": {
+    "help": "Client only. Duration of ejected brass effects.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_hudweaponinfo": {
+    "help": "Client only. Shows weapon information in the HUD.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_showbullethits": {
+    "help": "Client only. Displays bullet impact feedback.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_gunsize": {
+    "help": "Client only. Scale of the first-person weapon model.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_teamchatsonly": {
+    "help": "Client only. Limits incoming chat display to team messages.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_novoicechats": {
+    "help": "Client only. Suppresses voice chat playback.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_autoradio": {
+    "help": "Client only. Automatic radio messages.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_funstuff": {
+    "help": "Client only. Displays optional cosmetic accessories.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_skinFixed": {
+    "help": "Client only. Fixed player skin selection.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_skinEnemy": {
+    "help": "Client only. Preferred opposing player skin.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_skinAlly": {
+    "help": "Client only. Preferred teammate skin.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_standardChat": {
+    "help": "Client only. Uses the standard chat layout.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_chatBG": {
+    "help": "Client only. Background behind chat messages.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_chatSound": {
+    "help": "Client only. Notification sound for chat.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_chatOrder": {
+    "help": "Client only. Ordering of chat lines.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_chatHeight": {
+    "help": "Client only. Number or vertical extent of visible chat lines.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_chatSize": {
+    "help": "Client only. Chat font size.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_chatTime": {
+    "help": "Client only. Time chat messages stay visible.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_msgSize": {
+    "help": "Client only. On-screen notification size.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_msgTime": {
+    "help": "Client only. Duration of on-screen notifications.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_marktotaltime": {
+    "help": "Client only. Lifetime of surface marks.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_sfxSurfaceImpacts": {
+    "help": "Client only. Surface effects for impacts.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_sfxParticles": {
+    "help": "Client only. Particle effects.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "funfree": {
+    "help": "Cosmetic accessories for non-team play.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "funblue": {
+    "help": "Blue team cosmetic accessories.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "funred": {
+    "help": "Red team cosmetic accessories.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_rgb": {
+    "help": "Client only. RGB color preference for supported HUD elements.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_hitsound": {
+    "help": "Client only. Plays feedback when a hit is registered.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_sfxShowDamage": {
+    "help": "Client only. Visual feedback for damage.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_visibleBleeding": {
+    "help": "Client only. Bleeding effects on visible players.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_drawteamscores": {
+    "help": "Client only. Shows the team score display.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_drawcrosshairnames": {
+    "help": "Client only. Shows names near the crosshair where allowed.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_crosshairnamestype": {
+    "help": "Client only. Chooses which player names appear near the crosshair.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_crosshairnamessize": {
+    "help": "Client only. Size of names displayed near the crosshair.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_drawteamoverlay": {
+    "help": "Client only. Displays the team information panel.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_drawteamoverlayscores": {
+    "help": "Client only. Includes score information in the team panel.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_maptoggle": {
+    "help": "Client only. Map display toggle behavior.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_mapsize": {
+    "help": "Client only. Size of the tactical map.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_mappos": {
+    "help": "Client only. Position of the tactical map.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_mapalpha": {
+    "help": "Client only. Opacity of the tactical map.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_maparrowscale": {
+    "help": "Client only. Scale of direction arrows on the map.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_scopeFRF1": {
+    "help": "Client only. FR-F1 scope reticle preference.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_scopesr8": {
+    "help": "Client only. SR8 scope reticle preference.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_scopeg36": {
+    "help": "Client only. G36 scope reticle preference.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_scopePSG": {
+    "help": "Client only. PSG scope reticle preference.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_scopefriendrgb": {
+    "help": "Client only. Scope reticle color over a teammate.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_scopeRGB": {
+    "help": "Client only. Normal scope reticle color.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_crosshairfriendrgb": {
+    "help": "Client only. Crosshair color over a teammate.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_crosshairrgb": {
+    "help": "Client only. Normal crosshair color.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_crosshairsize": {
+    "help": "Client only. Size of the crosshair.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_drawcrosshair": {
+    "help": "Client only. Crosshair style or visibility.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_autoscreenshot": {
+    "help": "Client only. Automatically saves match screenshots.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cl_autodownload": {
+    "help": "Client only. Client automatic download preference.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cl_allowdownload": {
+    "help": "Client only. Allows the client to receive server downloads.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_drawclock": {
+    "help": "Client only. Shows a clock in the HUD.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_autorecordmatch": {
+    "help": "Client only. Starts client-side match recording automatically. Separate from Plus replays.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_sfxBreathing": {
+    "help": "Client only. Breathing effects.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_nvg": {
+    "help": "Client only. Night vision display option.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_accelSize": {
+    "help": "Client only. Size of the acceleration indicator.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_accelero": {
+    "help": "Client only. Shows acceleration feedback.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_speedo": {
+    "help": "Client only. Shows movement speed.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_lagometer": {
+    "help": "Client only. Displays network timing and loss information.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_drawtimer": {
+    "help": "Client only. Shows the game timer.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_drawfps": {
+    "help": "Client only. Shows the client frame rate.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_fov": {
+    "help": "Client only. Field of view for the player camera.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cg_scopering": {
+    "help": "Client only. Displays the ring around the scope.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_browserSortDir": {
+    "help": "Client only. Sort direction in the server browser.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_browserSortKey": {
+    "help": "Client only. Column used to sort servers.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_browserShowBots": {
+    "help": "Client only. Includes bot-related results in server browsing.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_browserShowPrivate": {
+    "help": "Client only. Filter for password-protected servers.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_browserShowAccounts": {
+    "help": "Client only. Filter for servers using accounts.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_browsershowempty": {
+    "help": "Client only. Includes empty servers in browser results.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_browsershowfull": {
+    "help": "Client only. Includes full servers in browser results.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_netgametype": {
+    "help": "Client only. Network game type chosen in setup.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_joingametype": {
+    "help": "Client only. Game type filter for joining a match.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_netsource": {
+    "help": "Client only. Server list source such as local or Internet.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_browserShowBE": {
+    "help": "Client only. Browser filter for BattlEye servers.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ui_browserShowPB": {
+    "help": "Client only. Browser filter for PunkBuster servers.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "com_introplayed": {
+    "help": "Records whether the startup cinematic has played.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 0 in qcommon/common.c."
+  },
+  "r_mapoverbrightbits": {
+    "help": "Client only. Map lighting brightness scaling during loading.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "r_overbrightbits": {
+    "help": "Client only. Extra brightness range used by the renderer.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "r_dynamiclight": {
+    "help": "Client only. Dynamic lights for moving effects.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 1 in renderer/tr_init.c."
+  },
+  "r_ext_compressed_textures": {
+    "help": "Client only. Uses compressed texture formats where supported.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 0 in renderer/tr_init.c."
+  },
+  "r_texturemode": {
+    "help": "Client only. Texture filtering mode.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "r_lodCurveError": {
+    "help": "Client only. Curve error tolerance used to reduce distant geometry detail.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 800 in renderer/tr_init.c."
+  },
+  "r_primitives": {
+    "help": "Client only. Selects the renderer’s geometry submission method.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 0 in renderer/tr_init.c."
+  },
+  "r_texturebits": {
+    "help": "Client only. Requested bits per texture pixel.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 0 in renderer/tr_init.c."
+  },
+  "r_colorbits": {
+    "help": "Client only. Requested framebuffer color depth.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 0 in renderer/tr_init.c."
+  },
+  "r_swapinterval": {
+    "help": "Client only. Synchronizes display swaps with monitor refresh where supported.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "r_centerWindow": {
+    "help": "Client only. Centers the game window.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 1 in renderer/tr_init.c."
+  },
+  "r_noborder": {
+    "help": "Client only. Requests a borderless window.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 0 in renderer/tr_init.c."
+  },
+  "r_fullscreen": {
+    "help": "Client only. Requests fullscreen display.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 1 in renderer/tr_init.c, win32/win_wndproc.c."
+  },
+  "r_mode": {
+    "help": "Client only. Resolution mode index. Check the client’s mode list.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 3 in renderer/tr_init.c."
+  },
+  "r_displayrefresh": {
+    "help": "Client only. Requested monitor refresh frequency in Hz.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "r_gamma": {
+    "help": "Client only. Brightness correction applied by the renderer.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "r_picmip": {
+    "help": "Client only. Texture detail reduction. Higher levels use lower resolution textures.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "ut_timenudge": {
+    "help": "Client interpolation timing adjustment for network play.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cl_packetdup": {
+    "help": "Client only. Repeats recent input data in outgoing packets to tolerate packet loss.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 1 in client/cl_main.c."
+  },
+  "cl_maxpackets": {
+    "help": "Client only. Client limit on outgoing input packets per second.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 30 in client/cl_main.c."
+  },
+  "rate": {
+    "help": "Requested network data rate in bytes per second. Subject to server limits.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 16000 in client/cl_main.c."
+  },
+  "com_blood": {
+    "help": "Blood effects in supported clients.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 1 in qcommon/common.c."
+  },
+  "com_processpriority": {
+    "help": "Requested operating system process priority.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 0 in win32/win_main.c."
+  },
+  "com_maxfps": {
+    "help": "Client frame-rate limit. Use sv_fps for server tick rate.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 85 in qcommon/common.c."
+  },
+  "com_hunkmegs": {
+    "help": "Engine memory arena size in megabytes.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "weapmodes_save": {
+    "help": "Stores preferred weapon fire modes.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "racefree": {
+    "help": "Player model or appearance choice for free play.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "raceblue": {
+    "help": "Player model or appearance choice for Blue.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "racered": {
+    "help": "Player model or appearance choice for Red.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "dmaHD_interpolation": {
+    "help": "Client only. Sample interpolation method in the HD mixer.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 3 in client/snd_dmahd.c."
+  },
+  "dmaHD_mixer": {
+    "help": "Client only. HD audio mixing mode.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 10 in client/snd_dmahd.c."
+  },
+  "dmaHD_enable": {
+    "help": "Client only. Enables the HD DMA audio backend.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 1 in client/snd_dmahd.c."
+  },
+  "s_alttabmute": {
+    "help": "Client only. Mutes audio when the game loses focus.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 1 in client/snd_dma.c."
+  },
+  "s_useopenal": {
+    "help": "Client only. Selects OpenAL audio when available.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "s_doppler": {
+    "help": "Client only. Doppler pitch effects on moving sounds.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 1 in client/snd_main.c."
+  },
+  "s_khz": {
+    "help": "Client only. Audio sampling rate in kHz.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "s_musicvolume": {
+    "help": "Client only. Music volume.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 0.25 in client/snd_main.c."
+  },
+  "s_volume": {
+    "help": "Client only. Overall game sound volume.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 0.8 in client/snd_main.c."
+  },
+  "rconpassword": {
+    "help": "Credential; omitted from exports by default",
+    "source": "Engine / project knowledge",
+    "confidence": "inferred"
+  },
+  "password": {
+    "help": "Credential; omitted from exports by default",
+    "source": "Engine / project knowledge Registered value (empty) in client/cl_main.c.",
+    "confidence": "inferred"
+  },
+  "name": {
+    "help": "Player display name. Changing it does not transfer account permissions.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value UnnamedPlayer in client/cl_main.c."
+  },
+  "in_mouse": {
+    "help": "Client only. Selects mouse input handling.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "cl_alttab": {
+    "help": "Client only. Controls switching away from fullscreen with Alt+Tab.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "win_fastmodechange": {
+    "help": "Fast display mode switching on Windows.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "snaps": {
+    "help": "Requested server snapshots per second. Limited by the server’s simulation rate.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 20 in client/cl_main.c."
+  },
+  "record_demo": {
+    "help": "Demo recording control for the supporting engine. Separate from Plus tapes.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "record_demo_stop": {
+    "help": "Requests the end of engine demo recording.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "record_demo_start": {
+    "help": "Requests the start of engine demo recording.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "journal": {
+    "help": "Engine event journal for development playback. Leave disabled during ordinary matches.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 0 in qcommon/common.c."
+  },
+  "fs_game": {
+    "help": "Active game directory",
+    "source": "Engine / project knowledge; verify version",
+    "confidence": "inferred"
+  },
+  "use_defaultHomePath": {
+    "help": "Use the platform’s default writable game data directory.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 1 in qcommon/files.c."
+  },
+  "fs_libpath": {
+    "help": "Directory used for native engine libraries.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "fs_basegame": {
+    "help": "Base game folder name used in filesystem searches.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value (empty) in qcommon/files.c."
+  },
+  "fs_debug": {
+    "help": "Prints filesystem search and file access diagnostics.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine. Registered value 0 in qcommon/files.c."
+  },
+  "sv_allowdownload": {
+    "help": "Controls whether the server offers game content downloads.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "net_port": {
+    "help": "UDP listening port",
+    "source": "Engine / project knowledge; verify version",
+    "confidence": "inferred"
+  },
+  "net_ip": {
+    "help": "Network bind address",
+    "source": "Engine / project knowledge; verify version Registered value localhost in qcommon/net_ip.c.",
+    "confidence": "inferred"
+  },
+  "fs_homepath": {
+    "help": "Writable engine home path",
+    "source": "Engine / project knowledge; verify version",
+    "confidence": "inferred"
+  },
+  "logfile": {
+    "help": "Engine console logging mode Managed preset: 2.",
+    "source": "Engine / project knowledge; verify version Registered value 0 in qcommon/common.c.",
+    "confidence": "inferred"
+  },
+  "fs_basepath": {
+    "help": "Base installation path",
+    "source": "Engine / project knowledge; verify version Registered value (empty) in unix/linux_qgl.c, win32/win_qgl.c.",
+    "confidence": "inferred"
+  },
+  "dedicated": {
+    "help": "Dedicated server mode",
+    "source": "Engine / project knowledge; verify version",
+    "confidence": "inferred"
+  },
+  "com_zoneMegs": {
+    "help": "Size of the engine zone allocation pool in megabytes.",
+    "confidence": "inferred",
+    "source": "Meaning inferred. Verify in your engine."
+  },
+  "sv_cheats": {
+    "help": "Cheat permission state",
+    "source": "Engine / project knowledge; verify version Registered value 1 in qcommon/cvar.c, server/sv_init.c.",
+    "confidence": "inferred"
+  },
+  "sv_catchupTicks": {
+    "help": "Limits server catch-up ticks when simulation falls behind. Higher limits can concentrate work in a single frame. Managed preset: 4.",
+    "confidence": "inferred",
+    "source": "Managed preset and control name Registered value 0 in server/sv_init.c.",
+    "origin": "Plus"
+  },
+  "g_botDiag": {
+    "help": "Bot diagnostic logging. Use short captures to limit log growth. Managed preset: 0.",
+    "confidence": "inferred",
+    "source": "Managed preset and control name",
+    "origin": "Plus"
+  },
+  "g_botDiagSlot": {
+    "help": "Client slot used for targeted bot diagnostics. Verify it with status. Managed preset: 0.",
+    "confidence": "inferred",
+    "source": "Managed preset and control name",
+    "origin": "Plus"
+  },
+  "g_botRecover": {
+    "help": "Recovery test toggle. Main Plus recovery has a separate switch, g_plusRecovery. Managed preset: 0.",
+    "confidence": "inferred",
+    "source": "Managed preset and control name",
+    "origin": "Plus"
+  },
+  "g_botAvoidStall": {
+    "help": "Stall avoidance test toggle. Does not erase learned failure zones. Managed preset: 0.",
+    "confidence": "inferred",
+    "source": "Managed preset and control name",
+    "origin": "Plus"
+  },
+  "g_botCrouchRecover": {
+    "help": "Crouch recovery test toggle. Separate from a crouch recorded in a Fix Run. Managed preset: 0.",
+    "confidence": "inferred",
+    "source": "Managed preset and control name",
+    "origin": "Plus"
+  },
+  "g_botAimSmooth": {
+    "help": "Smoothing for changes to a bot’s aim. Compare with g_plusSmooth for movement. Managed preset: 1.",
+    "confidence": "inferred",
+    "source": "Managed preset and control name",
+    "origin": "Plus"
+  },
+  "g_botFireMode": {
+    "help": "0 uses normal firing, 1 short taps, 2 bursts and 3 alternating fire. Managed preset: 0.",
+    "confidence": "preset checked",
+    "source": "Managed configuration, base CFG comments and tools/run-server.py",
+    "origin": "Plus"
+  },
+  "g_botFireWeaponMask": {
+    "help": "Weapon bitmask for the firing test. Value 256 selects the LR300 bit. Managed preset: 256.",
+    "confidence": "preset checked",
+    "source": "Managed configuration, base CFG comments and tools/run-server.py",
+    "origin": "Plus"
+  },
+  "g_botFireTapMs": {
+    "help": "Tap duration in milliseconds for the firing test. Managed preset: 50.",
+    "confidence": "inferred",
+    "source": "Managed preset and control name",
+    "origin": "Plus"
+  },
+  "g_botFireBurstMs": {
+    "help": "Burst duration in milliseconds for the firing test. Managed preset: 150.",
+    "confidence": "inferred",
+    "source": "Managed preset and control name",
+    "origin": "Plus"
+  },
+  "g_botFireRestMs": {
+    "help": "Rest interval in milliseconds between controlled firing actions. Managed preset: 50.",
+    "confidence": "inferred",
+    "source": "Managed preset and control name",
+    "origin": "Plus"
+  },
+  "g_botAreaInfo": {
+    "help": "Enter a positive AAS area number for a one-time bounds report. Use the area ID from the loaded map. Managed preset: 0.",
+    "confidence": "preset checked",
+    "source": "Managed configuration, base CFG comments and tools/run-server.py",
+    "origin": "Plus"
+  },
+  "g_botDebugChat": {
+    "help": "Public bot debug chat. Keep off during ordinary matches. Managed preset: 0.",
+    "confidence": "inferred",
+    "source": "Managed preset and control name",
+    "origin": "Plus"
+  },
+  "g_botDebugArea": {
+    "help": "AAS area watched for bot debug messages. Managed preset: 4536.",
+    "confidence": "inferred",
+    "source": "Managed preset and control name",
+    "origin": "Plus"
+  },
+  "g_botDebugStuck": {
+    "help": "Include stuck events in bot debug messages. Managed preset: 1.",
+    "confidence": "inferred",
+    "source": "Managed preset and control name",
+    "origin": "Plus"
+  },
+  "g_botDebugRecovery": {
+    "help": "Include recovery attempts in bot debug messages. Managed preset: 1.",
+    "confidence": "inferred",
+    "source": "Managed preset and control name",
+    "origin": "Plus"
+  },
+  "g_botDebugCooldown": {
+    "help": "Minimum interval between bot debug messages in milliseconds. Managed preset: 2000.",
+    "confidence": "inferred",
+    "source": "Managed preset and control name",
+    "origin": "Plus"
+  },
+  "bot_view_actual_accel_min": {
+    "help": "Lower bound for bot view acceleration. Adjust with the upper bound. Managed preset: 800.",
+    "confidence": "inferred",
+    "source": "Managed preset and control name"
+  },
+  "bot_view_actual_accel_max": {
+    "help": "Upper bound for bot view acceleration. Affects turning rather than movement speed. Managed preset: 1500.",
+    "confidence": "inferred",
+    "source": "Managed preset and control name"
+  },
+  "g_botMotionPredict": {
+    "help": "Enables motion prediction for aiming at moving targets. Managed preset: 1.",
+    "confidence": "inferred",
+    "source": "Managed preset and control name",
+    "origin": "Plus"
+  },
+  "g_botPredictLog": {
+    "help": "Records prediction diagnostics for aiming analysis. Managed preset: 0.",
+    "confidence": "inferred",
+    "source": "Managed preset and control name",
+    "origin": "Plus"
+  },
+  "g_botAimRandomness": {
+    "help": "Controls added aiming error. The supplied CFG describes 0 as removing explicit errors and 100 as stock. Managed preset: 0.",
+    "confidence": "preset checked",
+    "source": "Managed configuration, base CFG comments and tools/run-server.py",
+    "origin": "Plus"
+  },
+  "g_botBrainObstacle": {
+    "help": "Obstacle avoidance using the bot steering logic. Managed preset: 1.",
+    "confidence": "inferred",
+    "source": "Managed preset and control name",
+    "origin": "Plus"
+  },
+  "g_plusMode": {
+    "help": "Control test mode. 0 normal input, 1 normal movement with attack gating, 2 manual movement. Managed preset: 0.",
+    "confidence": "preset checked",
+    "source": "Managed configuration, base CFG comments and tools/run-server.py",
+    "origin": "Plus"
+  },
+  "g_plusSlot": {
+    "help": "Selects the bot slot for Plus control. Managed sessions reserve -1 for all bots. Managed preset: -1.",
+    "confidence": "preset checked",
+    "source": "Managed configuration, base CFG comments and tools/run-server.py",
+    "origin": "Plus"
+  },
+  "g_plusTraceSlot": {
+    "help": "Selects trace scope. The preset uses -2. This is separate from the gameplay control slot. Managed preset: -2.",
+    "confidence": "inferred",
+    "source": "Managed preset and control name",
+    "origin": "Plus"
+  },
+  "g_plusShare": {
+    "help": "Controls sharing of bot observations. Managed preset: 1.",
+    "confidence": "inferred",
+    "source": "Managed preset and control name",
+    "origin": "Plus"
+  },
+  "g_plusTiming": {
+    "help": "Collects timing samples used for frame-timing.csv. Managed preset: 1.",
+    "confidence": "inferred",
+    "source": "Managed preset and control name",
+    "origin": "Plus"
+  },
+  "g_plusRecord": {
+    "help": "Records movement observations for navigation analysis. For a watchable replay use g_plusReplay. Managed preset: 1.",
+    "confidence": "inferred",
+    "source": "Managed preset and control name",
+    "origin": "Plus"
+  },
+  "g_plusLearned": {
+    "help": "Enables learned route preferences. Compare with timed crossings in Atlas. Managed preset: 1.",
+    "confidence": "inferred",
+    "source": "Managed preset and control name",
+    "origin": "Plus"
+  },
+  "g_plusAttack": {
+    "help": "Attack input for manual control tests. Managed preset: 0.",
+    "confidence": "inferred",
+    "source": "Managed preset and control name",
+    "origin": "Plus"
+  },
+  "g_plusForward": {
+    "help": "Forward or backward command for manual movement tests. Managed preset: 0.",
+    "confidence": "inferred",
+    "source": "Managed preset and control name",
+    "origin": "Plus"
+  },
+  "g_plusRight": {
+    "help": "Sideways command for manual movement tests. Managed preset: 0.",
+    "confidence": "inferred",
+    "source": "Managed preset and control name",
+    "origin": "Plus"
+  },
+  "g_plusUp": {
+    "help": "Vertical command for manual movement tests. Managed preset: 0.",
+    "confidence": "inferred",
+    "source": "Managed preset and control name",
+    "origin": "Plus"
+  },
+  "g_plusChat": {
+    "help": "Enables Plus bot chat behavior. Managed preset: 0.",
+    "confidence": "inferred",
+    "source": "Managed preset and control name",
+    "origin": "Plus"
+  },
+  "g_plusRadio": {
+    "help": "Enables Plus bot radio behavior. Managed preset: 0.",
+    "confidence": "inferred",
+    "source": "Managed preset and control name",
+    "origin": "Plus"
+  },
+  "g_plusPerception": {
+    "help": "Enables Plus perception logic. Managed preset: 1.",
+    "confidence": "inferred",
+    "source": "Managed preset and control name",
+    "origin": "Plus"
+  },
+  "g_plusPerceptionAssist": {
+    "help": "Enables assistance in the perception system. Managed preset: 1.",
+    "confidence": "inferred",
+    "source": "Managed preset and control name",
+    "origin": "Plus"
+  },
+  "g_plusPerceptionTrace": {
+    "help": "Controls perception trace processing. Managed preset: 1.",
+    "confidence": "inferred",
+    "source": "Managed preset and control name",
+    "origin": "Plus"
+  },
+  "g_plusRecovery": {
+    "help": "Enables recovery behavior when movement stalls. Does not clear the map cache. Managed preset: 1.",
+    "confidence": "inferred",
+    "source": "Managed preset and control name",
+    "origin": "Plus"
+  },
+  "g_plusMomentum": {
+    "help": "Controls momentum preservation during movement. Managed preset: 1.",
+    "confidence": "inferred",
+    "source": "Managed preset and control name",
+    "origin": "Plus"
+  },
+  "g_plusHold": {
+    "help": "Controls deliberate holds during movement decisions. Managed preset: 1.",
+    "confidence": "inferred",
+    "source": "Managed preset and control name",
+    "origin": "Plus"
+  },
+  "g_plusScoreTrace": {
+    "help": "Logs decision scoring for diagnosis. Managed preset: 0.",
+    "confidence": "inferred",
+    "source": "Managed preset and control name",
+    "origin": "Plus"
+  },
+  "g_plusSprint": {
+    "help": "Allows sprint decisions. Stamina rules are controlled separately by g_stamina. Managed preset: 1.",
+    "confidence": "inferred",
+    "source": "Managed preset and control name",
+    "origin": "Plus"
+  },
+  "g_plusSprintTurn": {
+    "help": "0 preserves the existing view and strafe during sprint selection. 1 allows sprint-related turning. Managed preset: 0.",
+    "confidence": "preset checked",
+    "source": "Managed configuration, base CFG comments and tools/run-server.py",
+    "origin": "Plus"
+  },
+  "g_plusFreeLook": {
+    "help": "Allows movement and aim to point in different directions. Managed preset: 1.",
+    "confidence": "inferred",
+    "source": "Managed preset and control name",
+    "origin": "Plus"
+  },
+  "g_plusReleaseLostTarget": {
+    "help": "Releases fire when the target is lost. Managed preset: 1.",
+    "confidence": "inferred",
+    "source": "Managed preset and control name",
+    "origin": "Plus"
+  },
+  "g_plusRoutes": {
+    "help": "Enables route selection logic. This is separate from drawing a route in Atlas. Managed preset: 1.",
+    "confidence": "inferred",
+    "source": "Managed preset and control name",
+    "origin": "Plus"
+  },
+  "g_plusSmooth": {
+    "help": "Smooths travel direction through route transitions. View both headings in Atlas. Managed preset: 1.",
+    "confidence": "inferred",
+    "source": "Managed preset and control name",
+    "origin": "Plus"
+  },
+  "g_plusHop": {
+    "help": "Allows strafe-jump attempts. Compare landing speed changes in hops.csv. Managed preset: 1.",
+    "confidence": "inferred",
+    "source": "Managed preset and control name",
+    "origin": "Plus"
+  },
+  "g_plusReplay": {
+    "help": "0 off, 1 all players, 2 humans only. Applies on map load. Required for recorded replay frames. Managed preset: 1.",
+    "confidence": "preset checked",
+    "source": "Managed configuration, base CFG comments and tools/run-server.py",
+    "origin": "Plus"
+  },
+  "g_plusTactics": {
+    "help": "Reconsider an automatic CTF route after three teammates die near one another within 45 seconds. Requires g_plusRoutes 1. Managed default 1.",
+    "type": "boolean",
+    "confidence": "source checked",
+    "source": "tactics22.h",
+    "origin": "Plus"
+  },
+  "g_plusMoveIQ": {
+    "help": "1 enables drift correction, early crouching, supported obstacle bypasses, sustained air steering and memory of recent escape attempts. 0 uses baseline movement. Managed default 1.",
+    "type": "boolean",
+    "confidence": "source checked",
+    "source": "motion24.h, run17_vm.h and watch19.h",
+    "origin": "Plus"
+  },
+  "g_plusWallProbe": {
+    "help": "1 allows one experimental side-wall jump input during an assisted hop. Requires g_plusMoveIQ and g_plusHop. Managed default 0.",
+    "type": "boolean",
+    "confidence": "source checked",
+    "source": "motion24.h, run17_vm.h and watch19.h",
+    "origin": "Plus"
+  },
+  "sv_netlabTicks": {
+    "help": "Print one simulation timestamp per server tick. High output volume. Leave disabled for performance runs.",
+    "confidence": "source checked",
+    "source": "sv_init.c",
+    "origin": "Plus"
+  },
+  "sv_movementTrace": {
+    "help": "Enable engine movement tracing for diagnostics.",
+    "confidence": "source checked",
+    "source": "sv_init.c",
+    "origin": "Plus"
+  },
+  "sv_firstAckTelemetry": {
+    "help": "Report initial client acknowledgement timing for network diagnostics.",
+    "confidence": "source checked",
+    "source": "sv_init.c",
+    "origin": "Plus"
+  },
+  "g_grenadeShootable": {
+    "help": "Selects whether shots can redirect grenades. Reset value 2. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_grenadeShootRadius": {
+    "help": "Optional gameplay control for grenade shoot radius. Reset value 12. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_grenadeShootSpeed": {
+    "help": "Optional gameplay control for grenade shoot speed. Reset value 150. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_grenadeShootCooldown": {
+    "help": "Optional gameplay control for grenade shoot cooldown. Reset value 100. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_grenadeShootAdditive": {
+    "help": "Optional gameplay control for grenade shoot additive. Reset value 1. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_grenadeShootWeaponScale": {
+    "help": "Optional gameplay control for grenade shoot weapon scale. Reset value 1. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_grenadeShootLift": {
+    "help": "Optional gameplay control for grenade shoot lift. Reset value 0. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_grenadeShootMaxSpeed": {
+    "help": "Optional gameplay control for grenade shoot max speed. Reset value 10000. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_c4Shootable": {
+    "help": "Optional gameplay control for c4shootable. Reset value 0. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_grenadeShootWeaponUnknown": {
+    "help": "Grenade redirection setting for Unknown. Reset value 350. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_grenadeShootWeaponKnife": {
+    "help": "Grenade redirection setting for Knife. Reset value 1000. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_grenadeShootWeaponBeretta": {
+    "help": "Grenade redirection setting for Beretta. Reset value 220. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_grenadeShootWeaponDeagle": {
+    "help": "Grenade redirection setting for Deagle. Reset value 450. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_grenadeShootWeaponSPAS12": {
+    "help": "Grenade redirection setting for SPAS12. Reset value 650. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_grenadeShootWeaponMP5K": {
+    "help": "Grenade redirection setting for MP5K. Reset value 200. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_grenadeShootWeaponUMP45": {
+    "help": "Grenade redirection setting for UMP45. Reset value 250. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_grenadeShootWeaponHK69": {
+    "help": "Grenade redirection setting for HK69. Reset value 600. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_grenadeShootWeaponLR300": {
+    "help": "Grenade redirection setting for LR300. Reset value 400. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_grenadeShootWeaponG36": {
+    "help": "Grenade redirection setting for G36. Reset value 400. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_grenadeShootWeaponPSG1": {
+    "help": "Grenade redirection setting for PSG1. Reset value 650. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_grenadeShootWeaponHE": {
+    "help": "Grenade redirection setting for HE. Reset value 0. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_grenadeShootWeaponFlash": {
+    "help": "Grenade redirection setting for Flash. Reset value 0. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_grenadeShootWeaponSmoke": {
+    "help": "Grenade redirection setting for Smoke. Reset value 0. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_grenadeShootWeaponSR8": {
+    "help": "Grenade redirection setting for SR8. Reset value 1000. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_grenadeShootWeaponAK103": {
+    "help": "Grenade redirection setting for AK103. Reset value 550. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_grenadeShootWeaponBomb": {
+    "help": "Grenade redirection setting for Bomb. Reset value 0. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_grenadeShootWeaponNegev": {
+    "help": "Grenade redirection setting for Negev. Reset value 200. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_grenadeShootWeaponFrag": {
+    "help": "Grenade redirection setting for Frag. Reset value 0. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_grenadeShootWeaponM4": {
+    "help": "Grenade redirection setting for M4. Reset value 400. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_grenadeShootWeaponGlock": {
+    "help": "Grenade redirection setting for Glock. Reset value 300. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_grenadeShootWeaponColt1911": {
+    "help": "Grenade redirection setting for Colt1911. Reset value 350. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_grenadeShootWeaponMAC11": {
+    "help": "Grenade redirection setting for MAC11. Reset value 180. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_grenadeShootWeaponFRF1": {
+    "help": "Grenade redirection setting for FRF1. Reset value 850. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_grenadeShootWeaponBenelli": {
+    "help": "Grenade redirection setting for Benelli. Reset value 750. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_grenadeShootWeaponP90": {
+    "help": "Grenade redirection setting for P90. Reset value 200. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_grenadeShootWeaponMagnum": {
+    "help": "Grenade redirection setting for Magnum. Reset value 450. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_grenadeShootWeaponTOD50": {
+    "help": "Grenade redirection setting for TOD50. Reset value 900. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_grenadeGroundLift": {
+    "help": "Optional gameplay control for grenade ground lift. Reset value 200. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_grenadeBouncePercent": {
+    "help": "Optional gameplay control for grenade bounce percent. Reset value 100. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_grenadeShootWeaponUnknownGround": {
+    "help": "Grenade redirection setting for Unknown on the ground. Reset value 1200. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_grenadeShootWeaponKnifeGround": {
+    "help": "Grenade redirection setting for Knife on the ground. Reset value 0. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_grenadeShootWeaponBerettaGround": {
+    "help": "Grenade redirection setting for Beretta on the ground. Reset value 980. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_grenadeShootWeaponDeagleGround": {
+    "help": "Grenade redirection setting for Deagle on the ground. Reset value 2000. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_grenadeShootWeaponSPAS12Ground": {
+    "help": "Grenade redirection setting for SPAS12 on the ground. Reset value 2100. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_grenadeShootWeaponMP5KGround": {
+    "help": "Grenade redirection setting for MP5K on the ground. Reset value 800. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_grenadeShootWeaponUMP45Ground": {
+    "help": "Grenade redirection setting for UMP45 on the ground. Reset value 1200. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_grenadeShootWeaponHK69Ground": {
+    "help": "Grenade redirection setting for HK69 on the ground. Reset value 0. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_grenadeShootWeaponLR300Ground": {
+    "help": "Grenade redirection setting for LR300 on the ground. Reset value 1600. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_grenadeShootWeaponG36Ground": {
+    "help": "Grenade redirection setting for G36 on the ground. Reset value 1600. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_grenadeShootWeaponPSG1Ground": {
+    "help": "Grenade redirection setting for PSG1 on the ground. Reset value 2800. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_grenadeShootWeaponHEGround": {
+    "help": "Grenade redirection setting for HE on the ground. Reset value 0. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_grenadeShootWeaponFlashGround": {
+    "help": "Grenade redirection setting for Flash on the ground. Reset value 0. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_grenadeShootWeaponSmokeGround": {
+    "help": "Grenade redirection setting for Smoke on the ground. Reset value 0. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_grenadeShootWeaponSR8Ground": {
+    "help": "Grenade redirection setting for SR8 on the ground. Reset value 2000. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_grenadeShootWeaponAK103Ground": {
+    "help": "Grenade redirection setting for AK103 on the ground. Reset value 2000. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_grenadeShootWeaponBombGround": {
+    "help": "Grenade redirection setting for Bomb on the ground. Reset value 0. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_grenadeShootWeaponNegevGround": {
+    "help": "Grenade redirection setting for Negev on the ground. Reset value 1600. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_grenadeShootWeaponFragGround": {
+    "help": "Grenade redirection setting for Frag on the ground. Reset value 0. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_grenadeShootWeaponM4Ground": {
+    "help": "Grenade redirection setting for M4 on the ground. Reset value 1600. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_grenadeShootWeaponGlockGround": {
+    "help": "Grenade redirection setting for Glock on the ground. Reset value 400. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_grenadeShootWeaponColt1911Ground": {
+    "help": "Grenade redirection setting for Colt1911 on the ground. Reset value 600. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_grenadeShootWeaponMAC11Ground": {
+    "help": "Grenade redirection setting for MAC11 on the ground. Reset value 320. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_grenadeShootWeaponFRF1Ground": {
+    "help": "Grenade redirection setting for FRF1 on the ground. Reset value 1800. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_grenadeShootWeaponBenelliGround": {
+    "help": "Grenade redirection setting for Benelli on the ground. Reset value 1400. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_grenadeShootWeaponP90Ground": {
+    "help": "Grenade redirection setting for P90 on the ground. Reset value 400. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_grenadeShootWeaponMagnumGround": {
+    "help": "Grenade redirection setting for Magnum on the ground. Reset value 1000. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_grenadeShootWeaponTOD50Ground": {
+    "help": "Grenade redirection setting for TOD50 on the ground. Reset value 1200. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_grenadeFrictionPercent": {
+    "help": "Optional gameplay control for grenade friction percent. Reset value 100. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_grenadeStopSpeed": {
+    "help": "Optional gameplay control for grenade stop speed. Reset value 5. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_heRadiusPercent": {
+    "help": "Optional gameplay control for he radius percent. Reset value 100. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_heFusePercent": {
+    "help": "Optional gameplay control for he fuse percent. Reset value 100. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_heThrowSpeedPercent": {
+    "help": "Optional gameplay control for he throw speed percent. Reset value 100. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_heImpactDetonate": {
+    "help": "Optional gameplay control for he impact detonate. Reset value 0. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_hk69RadiusPercent": {
+    "help": "Optional gameplay control for hk69radius percent. Reset value 100. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_hk69FusePercent": {
+    "help": "Optional gameplay control for hk69fuse percent. Reset value 100. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_hk69LaunchSpeedPercent": {
+    "help": "Optional gameplay control for hk69launch speed percent. Reset value 100. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_hk69ImpactDetonate": {
+    "help": "Optional gameplay control for hk69impact detonate. Reset value 0. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_knockbackClamp": {
+    "help": "Optional gameplay control for knockback clamp. Reset value 200. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_explosionModifiers": {
+    "help": "Optional gameplay control for explosion modifiers. Reset value 0. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_kickModifiers": {
+    "help": "Optional gameplay control for kick modifiers. Reset value 0. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_heDamagePercent": {
+    "help": "Optional gameplay control for he damage percent. Reset value 100. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_heKnockbackPercent": {
+    "help": "Optional gameplay control for he knockback percent. Reset value 100. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_hk69DamagePercent": {
+    "help": "Optional gameplay control for hk69damage percent. Reset value 100. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_hk69KnockbackPercent": {
+    "help": "Optional gameplay control for hk69knockback percent. Reset value 100. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_kickDamagePercent": {
+    "help": "Optional gameplay control for kick damage percent. Reset value 100. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_kickKnockbackPercent": {
+    "help": "Optional gameplay control for kick knockback percent. Reset value 100. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_explosionTeamDamagePercent": {
+    "help": "Optional gameplay control for explosion team damage percent. Reset value -1. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_explosionEnemyDamagePercent": {
+    "help": "Optional gameplay control for explosion enemy damage percent. Reset value -1. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_kickTeamDamagePercent": {
+    "help": "Optional gameplay control for kick team damage percent. Reset value -1. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_kickEnemyDamagePercent": {
+    "help": "Optional gameplay control for kick enemy damage percent. Reset value -1. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_scopedMoveAirSpreadPercent": {
+    "help": "Optional gameplay control for scoped move air spread percent. Reset value 100. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_frf1Bleeding": {
+    "help": "Optional gameplay control for frf1bleeding. Reset value 0. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_benelliBleeding": {
+    "help": "Optional gameplay control for benelli bleeding. Reset value 0. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_frf1AP": {
+    "help": "Optional gameplay control for frf1ap. Reset value 0. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_benelliExplosive": {
+    "help": "Optional gameplay control for benelli explosive. Reset value 0. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_benelliExplosionDamagePercent": {
+    "help": "Optional gameplay control for benelli explosion damage percent. Reset value 50. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_benelliExplosionRadiusPercent": {
+    "help": "Optional gameplay control for benelli explosion radius percent. Reset value 30. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_benelliExplosionKnockbackPercent": {
+    "help": "Optional gameplay control for benelli explosion knockback percent. Reset value 100. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_benelliDirectDamage": {
+    "help": "Optional gameplay control for benelli direct damage. Reset value 1. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  },
+  "g_fallDamagePercent": {
+    "help": "Optional gameplay control for fall damage percent. Reset value 100. Verify support on the active game module.",
+    "confidence": "preset checked",
+    "source": "urtplus-reset.cfg",
+    "origin": "Optional"
+  }
+}
