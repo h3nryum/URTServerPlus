@@ -10,19 +10,19 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Install build and virtual desktop prerequisites
         run: |
           sudo apt-get update
           sudo apt-get install -y build-essential zlib1g-dev python3-tk xdg-utils unzip xvfb xauth
       - name: Compile, run tests and package
         run: PLUS_GUI_TEST=1 xvfb-run -a bash build-linux.sh
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: verified-gameplay
           path: out/zzzz_urtserverplus.pk3
           if-no-files-found: error
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: linux-x86_64
           path: out/*-linux.zip*
@@ -32,11 +32,11 @@ jobs:
     runs-on: windows-2022
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         with:
           name: verified-gameplay
           path: out
@@ -45,7 +45,7 @@ jobs:
         env:
           PLUS_GUI_TEST: '1'
         run: ./Build-Windows.ps1 -SharedGameplay -NoInstall
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: windows
           path: out/*-windows.zip*
@@ -54,12 +54,12 @@ jobs:
     needs: [linux, windows]
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
       - name: Archive tracked files from the tested revision
         run: |
           git archive --format=zip --prefix=URTServerPlus/ HEAD -o source.zip
           sha256sum source.zip > source.zip.sha256
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: source
           path: source.zip*

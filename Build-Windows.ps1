@@ -39,7 +39,11 @@ if(!$SharedGameplay){
 if(!(Test-Path out/zzzz_urtserverplus.pk3)){throw 'Missing shared gameplay artifact'}
 $toolset=if($ms -match '2022|\\17\\'){'v143'}else{'v145'}
 & ./Build-Engine.ps1 -OutputDirectory $out -MSBuild $ms -PlatformToolset $toolset
-& "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:winexe /reference:System.Windows.Forms.dll /win32icon:desktop/manager.ico /out:out/windows/URTServerPlusManager.exe desktop/Manager.cs
+# Framework csc interprets forward slashes as option separators.
+$managerSource = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot 'desktop\Manager.cs')).Path
+$managerIcon = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot 'desktop\manager.ico')).Path
+$managerExe = Join-Path $out 'URTServerPlusManager.exe'
+& "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:winexe /reference:System.Windows.Forms.dll "/win32icon:$managerIcon" "/out:$managerExe" "$managerSource"
 if($LASTEXITCODE){throw 'Manager compile failed'}
 python -B automation/package.py
 if($LASTEXITCODE){throw 'Verification failed'}
