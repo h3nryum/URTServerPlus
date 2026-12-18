@@ -12,3 +12,6 @@ for folder in ['automation','suite','gameplay/bots','tools/python']:
         compile(p.read_bytes(),str(p),'exec')
 env=dict(os.environ,PYTHONPATH=str(root/'tools/python'),PYTHONDONTWRITEBYTECODE='1')
 subprocess.run([sys.executable,'-B','-m','unittest','discover','-s','tests/python'],cwd=root,env=env,check=True)
+
+# Keep the GitHub manual synchronized with the packaged chapters and settings.
+subprocess.run([sys.executable,'-B',root/'automation/github_guide.py','--check'],check=True)

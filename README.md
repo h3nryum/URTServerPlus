@@ -1,8 +1,14 @@
 # URTServerPlus
 
+## [Read the URTServerPlus User Guide](GUIDE.md)
+
+[First match](GUIDE.md#run-your-first-match) · [Performance Lab](GUIDE.md#performance-lab) · [Movement Atlas](GUIDE.md#read-the-map) · [Fix Run](GUIDE.md#teach-a-correction) · [Commands](GUIDE.md#command-reference) · [CVAR catalog](GUIDE.md#cvar-catalog)
+
+For the searchable offline guide, open **Overview → Guide** in the Manager. Each platform package includes the manual and a file inventory.
+
 Run an Urban Terror 4.3.4 server, experiment with bot movement, and compare matches with the same starting conditions. The Manager brings server configuration, player statistics, the Workshop, Movement Atlas and Performance Lab together.
 
-**RC24.12 · Release candidate** · [Build instructions](BUILD.md) · [Changes](CHANGELOG.md) · [Command reference and history](docs/command-reference.md) · [Notices](NOTICE.md)
+**RC24.12 · Release candidate** · [Build instructions](BUILD.md) · [Changes](CHANGELOG.md) · [Notices](NOTICE.md)
 
 ## Build a local copy
 
