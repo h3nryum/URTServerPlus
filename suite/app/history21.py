@@ -1,7 +1,7 @@
 """Per-map edits to persistent evidence. Preserve raw sessions and manual fixes."""
 from pathlib import Path
 from datetime import datetime
-import json,math,copy,zipfile,io
+import json,math,copy,zipfile,io,uuid
 from plusnav import atomic
 from map_catalog import encode
 from session20 import ROOT
@@ -53,7 +53,9 @@ class History:
             z.writestr('map',str(self.key))
             for i,data in enumerate(self.old):
                 if data is not None:z.writestr(str(i),data)
-        dst=self.folder/(datetime.now().strftime('%Y-%m-%d_%H-%M-%S_%f')+'.zip')
+        # Multiple edits can share a clock tick, especially on Windows.
+        stamp=datetime.now().strftime('%Y-%m-%d_%H-%M-%S_%f')
+        dst=self.folder/f'{stamp}_{uuid.uuid4().hex}.zip'
         atomic(dst,buf.getvalue());return dst
     def restore(self,path):
         with zipfile.ZipFile(path) as z:
